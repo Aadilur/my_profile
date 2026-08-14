@@ -146,7 +146,7 @@ def header():
     details = "<br/>".join([
         f'{link("mailto:adolrashid73@gmail.com", "adolrashid73@gmail.com")}  |  +880 1874 427853',
         f'{link("https://www.linkedin.com/in/md-adilur-rashid-418a96171/", "linkedin.com/in/md-adilur-rashid")}  |  {link("https://github.com/Aadilur", "github.com/Aadilur")}',
-        link("https://adils-portfolio.web.app/", "adils-portfolio.web.app"),
+        f'<b>Portfolio:</b> {link("https://adils-portfolio.web.app/", "adils-portfolio.web.app")}',
         "Dhamrai, Dhaka, Bangladesh",
     ])
     left = [
@@ -272,8 +272,10 @@ def build_story():
     ]))
     story += [Spacer(1, 5), callout, Spacer(1, 8)]
 
-    story += [section("Current Products")]
+    story += [section("Portfolio & Current Products")]
     products = [
+        [Paragraph(f'{link("https://adils-portfolio.web.app/", "Portfolio")}', S["product"]),
+         Paragraph("Selected product work, Jogaan and Banijjo case study, public screenshots, and downloadable CV.", S["body_small"])],
         [Paragraph(f'{link("https://aipointbd.com/", "AI Point BD")}', S["product"]),
          Paragraph("AI product experience focused on practical image generation and editing workflows, from interaction design to implementation.", S["body_small"])],
         [Paragraph(f'{link("https://mmpro.my/", "MMPro")}', S["product"]),

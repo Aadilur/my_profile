@@ -25,14 +25,19 @@ const highlightedApps: HighlightedApp[] = [
       { src: "/screenshots/jogan 3.webp", alt: "Jogaan wholesale price and history view", device: "mobile" },
       { src: "/screenshots/jogan 7.webp", alt: "Jogaan wholesale market list", device: "mobile" },
       { src: "/screenshots/jogan 10.webp", alt: "Jogaan sale history", device: "mobile" },
+      { src: "/screenshots/jogan 4.webp", alt: "Jogaan product details", device: "mobile" },
+      { src: "/screenshots/jogan 6.webp", alt: "Jogaan market price details", device: "mobile" },
+      { src: "/screenshots/jogan 8.webp", alt: "Jogaan market information", device: "mobile" },
+      { src: "/screenshots/jogan 11.webp", alt: "Jogaan produce sale details", device: "mobile" },
+      { src: "/screenshots/jogan 12.webp", alt: "Jogaan farmer product tracking", device: "mobile" },
     ],
   },
   {
-    title: "Banijjo",
-    status: "Aarot operations app · Previous release",
+    title: "Banijjo MVP",
+    status: "Aarot operations MVP · Previous release",
     description:
-      "The aarot-side workflow connected to Jogaan: receive produce, capture weight from a digital scale or manual input, manage inventory, record sales, and send updates back to farmers.",
-    tags: ["Aarot operations", "Inventory", "POS + SMS"],
+      "A focused MVP for the aarot-side workflow connected to Jogaan: receive produce, capture weight from a digital scale or manual input, manage inventory, record sales, and send updates back to farmers.",
+    tags: ["MVP", "Aarot operations", "POS + SMS"],
     icon: Store,
     screenshots: [
       { src: "/screenshots/redacted/banijjo-1.webp", alt: "Banijjo sales list with phone numbers blurred", device: "mobile" },

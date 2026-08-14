@@ -10,11 +10,7 @@ import {
   Store,
   Users,
 } from "lucide-react";
-import ProjectScreenshots, { ProjectScreenshot } from "./ProjectScreenshots";
 import { Badge } from "./ui/badge";
-
-const jogaanScreenshots: ProjectScreenshot[] = [
-];
 
 const impact = [
   { value: "35,000+", label: "phone-verified installs", icon: Users },
@@ -76,12 +72,12 @@ export default function JogaanStory() {
             <div className="rounded-xl border p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Store size={20} />
-                <h3 className="text-xl">Banijjo</h3>
+                <h3 className="text-xl">Banijjo MVP</h3>
               </div>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                The aarot side: receive and sell products, record weight from a
-                digital scale or manual input, print receipts, and send the
-                result to farmers.
+                A focused MVP for the aarot side: receive and sell products,
+                record weight from a digital scale or manual input, print
+                receipts, and send the result to farmers.
               </p>
               <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5"><Printer size={14} /> POS printing</span>
@@ -135,10 +131,6 @@ export default function JogaanStory() {
             </div>
           </div>
 
-          <ProjectScreenshots
-            title="Jogaan + Banijjo mobile screens"
-            screenshots={jogaanScreenshots}
-          />
         </div>
       </div>
     </section>
