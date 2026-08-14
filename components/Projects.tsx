@@ -26,12 +26,12 @@ const liveProjects: LiveProject[] = [
     icon: Sparkles,
     screenshots: [
       {
-        src: "/screenshots/aipointbd/image generation.png",
+        src: "/screenshots/aipointbd/image generation.webp",
         alt: "AI Point BD image generation workspace",
         device: "desktop",
       },
       {
-        src: "/screenshots/aipointbd/built in photo editor.png",
+        src: "/screenshots/aipointbd/built in photo editor.webp",
         alt: "AI Point BD built-in photo editor",
         device: "desktop",
       },
@@ -48,22 +48,22 @@ const liveProjects: LiveProject[] = [
     icon: Wallet,
     screenshots: [
       {
-        src: "/screenshots/mmpro/home screen.png",
+        src: "/screenshots/mmpro/home screen.webp",
         alt: "MMPro personal finance dashboard",
         device: "mobile",
       },
       {
-        src: "/screenshots/mmpro/loan.png",
+        src: "/screenshots/mmpro/loan.webp",
         alt: "MMPro loan and debt management",
         device: "mobile",
       },
       {
-        src: "/screenshots/mmpro/ai usage ss.png",
+        src: "/screenshots/mmpro/ai usage ss.webp",
         alt: "MMPro AI-assisted finance experience",
         device: "mobile",
       },
       {
-        src: "/screenshots/mmpro/web view.png",
+        src: "/screenshots/mmpro/web view.webp",
         alt: "MMPro mobile and web access",
         device: "desktop",
       },
@@ -79,7 +79,6 @@ const liveProjects: LiveProject[] = [
     tags: ["Website", "Agritech", "B2B Experience"],
     icon: Globe2,
     screenshots: [
-      // { src: "/screenshots/fashol-web-01.png", alt: "Fashol website", device: "desktop" },
     ],
   },
 ];

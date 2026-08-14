@@ -14,8 +14,6 @@ import ProjectScreenshots, { ProjectScreenshot } from "./ProjectScreenshots";
 import { Badge } from "./ui/badge";
 
 const jogaanScreenshots: ProjectScreenshot[] = [
-  // { src: "/screenshots/jogaan-01.png", alt: "Jogaan wholesale prices", device: "mobile" },
-  // { src: "/screenshots/banijjo-01.png", alt: "Banijjo product receiving", device: "mobile" },
 ];
 
 const impact = [

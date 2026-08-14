@@ -22,7 +22,7 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "MD_Adilur_Rashid_CV.pdf"
-PROFILE_IMAGE = ROOT / "public" / "adil_rounded_border.png"
+PROFILE_IMAGE = ROOT / "private-screenshots" / "original-public" / "adil_rounded_border.png"
 
 NAVY = colors.HexColor("#101828")
 BLUE = colors.HexColor("#2563EB")
@@ -146,6 +146,7 @@ def header():
     details = "<br/>".join([
         f'{link("mailto:adolrashid73@gmail.com", "adolrashid73@gmail.com")}  |  +880 1874 427853',
         f'{link("https://www.linkedin.com/in/md-adilur-rashid-418a96171/", "linkedin.com/in/md-adilur-rashid")}  |  {link("https://github.com/Aadilur", "github.com/Aadilur")}',
+        link("https://adils-portfolio.web.app/", "adils-portfolio.web.app"),
         "Dhamrai, Dhaka, Bangladesh",
     ])
     left = [

@@ -3,7 +3,7 @@ import { Button } from "./ui/button";
 import { Linkedin, Mail, MessageCircle, Github } from "lucide-react";
 import FloatingTechIcons from "./FloatingTechIcons";
 
-const profileImage = "/adil_rounded_border.png";
+const profileImage = "/adil_rounded_border.webp";
 
 export default function Hero() {
   // Function to smoothly scroll to projects section
