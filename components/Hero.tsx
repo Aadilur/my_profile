@@ -28,7 +28,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
+    <section id="top" className="min-h-screen flex items-center justify-center relative overflow-hidden scroll-mt-20">
       {/* Floating Tech Icons Background with Glass Overlay */}
       <FloatingTechIcons />
 
@@ -39,7 +39,7 @@ export default function Hero() {
             <ImageWithFallback
               src={profileImage}
               alt="Md. Adilur Rashid"
-              className="w-48 h-48 rounded-full mx-auto mb-6 object-cover border-4 border-white shadow-xl backdrop-blur-sm"
+              className="w-36 h-36 md:w-40 md:h-40 rounded-full mx-auto mb-6 object-cover border-4 border-white shadow-xl backdrop-blur-sm"
             />
           </div>
 
@@ -48,13 +48,13 @@ export default function Hero() {
           </h1>
 
           <h2 className="text-xl md:text-2xl text-muted-foreground mb-6">
-            UI/UX Designer & Developer
+            User Experience Engineer & Product Builder
           </h2>
 
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-            Building tech products from ideation to serving users. Currently
-            crafting exceptional digital experiences at Fashol DotCom Limited,
-            with a passion for adaptive design and rapid execution.
+            3+ years of adapting across UI design, UX engineering, mobile app
+            development, and prompt engineering—turning ideas into useful
+            products and improving them with direct user feedback.
           </p>
 
           <div className="flex justify-center gap-4 mb-8">
@@ -64,6 +64,8 @@ export default function Hero() {
               onClick={() =>
                 window.open("https://github.com/Aadilur", "_blank")
               }
+              aria-label="Open Adil's GitHub profile"
+              title="GitHub"
               className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
             >
               <Github size={20} />
@@ -77,6 +79,8 @@ export default function Hero() {
                   "_blank",
                 )
               }
+              aria-label="Open Adil's LinkedIn profile"
+              title="LinkedIn"
               className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
             >
               <Linkedin size={20} />
@@ -84,9 +88,9 @@ export default function Hero() {
             <Button
               variant="outline"
               size="icon"
-              onClick={() =>
-                window.open("mailto:adolrashid73@gmail.com", "_blank")
-              }
+              onClick={() => { window.location.href = "mailto:adolrashid73@gmail.com"; }}
+              aria-label="Email Adil"
+              title="Email"
               className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
             >
               <Mail size={20} />
@@ -95,6 +99,8 @@ export default function Hero() {
               variant="outline"
               size="icon"
               onClick={openWhatsApp}
+              aria-label="Message Adil on WhatsApp"
+              title="WhatsApp"
               className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
             >
               <MessageCircle size={20} />

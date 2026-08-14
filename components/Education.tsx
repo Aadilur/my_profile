@@ -4,10 +4,10 @@ import { GraduationCap, Calendar, Target } from "lucide-react";
 
 export default function Education() {
   return (
-    <section id="education" className="py-20">
+    <section id="education" className="py-20 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl text-center mb-12">Education & Goals</h2>
+          <h2 className="text-3xl md:text-4xl text-center mb-12">Education & Vision</h2>
           
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <Card>

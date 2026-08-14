@@ -14,20 +14,20 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b">
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <div className="text-lg font-medium">Md Adilur Rashid</div>
+        <a href="#top" className="text-lg font-medium tracking-tight">Md Adilur Rashid</a>
         
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-8">
-          <a href="#about" className="hover:text-primary transition-colors">About</a>
+        <nav className="hidden lg:flex items-center gap-6 text-sm">
+          <a href="#projects" className="hover:text-primary/60 transition-colors">Work</a>
+          <a href="#jogaan" className="hover:text-primary/60 transition-colors">Jogaan Case Study</a>
           <a href="#experience" className="hover:text-primary transition-colors">Experience</a>
-          <a href="#projects" className="hover:text-primary transition-colors">Projects</a>
-          <a href="#education" className="hover:text-primary transition-colors">Education</a>
+          <a href="#references" className="hover:text-primary/60 transition-colors">References</a>
         </nav>
         
         {/* Desktop CV Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <Button 
             onClick={handlePreviewCV} 
             variant="outline" 
@@ -43,7 +43,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden relative">
+        <div className="lg:hidden relative">
           <Button
             variant="outline"
             size="icon"
@@ -65,6 +65,12 @@ export default function Header() {
               {/* Dropdown Content */}
               <div className="absolute top-12 right-0 w-56 bg-card/95 backdrop-blur-md border border-border rounded-lg shadow-xl z-50 animate-in slide-in-from-top-2 duration-200">
                 <div className="p-3 space-y-2">
+                  <div className="grid gap-1 border-b border-border/50 pb-2">
+                    <a href="#projects" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">Work</a>
+                    <a href="#jogaan" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">Jogaan Case Study</a>
+                    <a href="#experience" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">Experience</a>
+                    <a href="#references" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">References</a>
+                  </div>
                   <div className="px-3 py-2 text-sm text-muted-foreground border-b border-border/50">
                     CV Options
                   </div>

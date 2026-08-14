@@ -4,8 +4,11 @@ import Header from "../components/Header";
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Experience from "../components/Experience";
+import JogaanStory from "../components/JogaanStory";
 import Projects from "../components/Projects";
+import HighlightedApps from "../components/HighlightedApps";
 import Education from "../components/Education";
+import References from "../components/References";
 import Contact from "../components/Contact";
 
 export default function App() {
@@ -21,10 +24,13 @@ export default function App() {
     <div className="min-h-screen">
       <Header />
       <Hero />
+      <Projects />
+      <HighlightedApps />
+      <JogaanStory />
       <About />
       <Experience />
-      <Projects />
       <Education />
+      <References />
       <Contact />
     </div>
   );

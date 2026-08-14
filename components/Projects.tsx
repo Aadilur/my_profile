@@ -1,250 +1,185 @@
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Archive, ExternalLink, Globe2, Sparkles, Wallet } from "lucide-react";
 import { Badge } from "./ui/badge";
-import { ExternalLink, Globe, Settings, BarChart3 } from "lucide-react";
-import { Button } from "./ui/button";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import ProjectScreenshots, { ProjectScreenshot } from "./ProjectScreenshots";
+
+type LiveProject = {
+  title: string;
+  type: string;
+  description: string;
+  url: string;
+  linkLabel: string;
+  tags: string[];
+  icon: typeof Globe2;
+  screenshots: ProjectScreenshot[];
+};
+
+const liveProjects: LiveProject[] = [
+  {
+    title: "AI Point BD",
+    type: "Live web product",
+    description:
+      "A Bengali-first marketing workspace for small businesses. I worked on a product experience that brings AI-assisted post images and captions, image refinement, background removal, scheduling, and Facebook publishing into one simpler workflow.",
+    url: "https://aipointbd.com/",
+    linkLabel: "Visit AI Point BD",
+    tags: ["AI Product", "Bangla UX", "Social Publishing"],
+    icon: Sparkles,
+    screenshots: [
+      {
+        src: "/screenshots/aipointbd/image generation.png",
+        alt: "AI Point BD image generation workspace",
+        device: "desktop",
+      },
+      {
+        src: "/screenshots/aipointbd/built in photo editor.png",
+        alt: "AI Point BD built-in photo editor",
+        device: "desktop",
+      },
+    ],
+  },
+  {
+    title: "MMPro",
+    type: "Live Android app",
+    description:
+      "An Android-first personal finance product I worked on for tracking accounts, expenses, budgets, loans, recurring payments, and investments. It supports offline use, privacy controls, analytics, and live sync with a web experience.",
+    url: "https://mmpro.my/",
+    linkLabel: "View MMPro",
+    tags: ["Android", "Personal Finance", "Cross-device UX"],
+    icon: Wallet,
+    screenshots: [
+      {
+        src: "/screenshots/mmpro/home screen.png",
+        alt: "MMPro personal finance dashboard",
+        device: "mobile",
+      },
+      {
+        src: "/screenshots/mmpro/loan.png",
+        alt: "MMPro loan and debt management",
+        device: "mobile",
+      },
+      {
+        src: "/screenshots/mmpro/ai usage ss.png",
+        alt: "MMPro AI-assisted finance experience",
+        device: "mobile",
+      },
+      {
+        src: "/screenshots/mmpro/web view.png",
+        alt: "MMPro mobile and web access",
+        device: "desktop",
+      },
+    ],
+  },
+  {
+    title: "Fashol Website",
+    type: "Live website",
+    description:
+      "A customer-facing website I worked on for Fashol, presenting its safe and sustainable food supply chain to farmers, buyers, logistics partners, and regional markets.",
+    url: "https://fashol.com/",
+    linkLabel: "Visit Fashol",
+    tags: ["Website", "Agritech", "B2B Experience"],
+    icon: Globe2,
+    screenshots: [
+      // { src: "/screenshots/fashol-web-01.png", alt: "Fashol website", device: "desktop" },
+    ],
+  },
+];
+
+const archivedFasholWork = [
+  "Hyperfarm Global",
+  "Fashol ERP",
+  "Fashol B2A Admin",
+  "Fashol Retail",
+  "Fashol Shelf",
+];
 
 export default function Projects() {
-  // Mobile Apps with Play Store links (reordered by sales impact)
-  const mobileApps = [
-    {
-      title: "Hyperfarm App",
-      description:
-        "Every meal starts with a farmer. A B2B platform connecting farmers directly with restaurants, retailers, and wholesalers for reliable fresh produce, traceable sourcing, and transparent pricing.",
-      playStoreUrl:
-        "https://play.google.com/store/apps/details?id=com.fashol.hyperfarm",
-      iconUrl:
-        "https://play-lh.googleusercontent.com/khzFbcgMcRHvL87IdR5N9jrM8I87g75nVZ2rsQqM0wOO4PmfAeKhMlaL-kpSYwB__AuRyCVjzyWaJE7aXWBL5w=w240-h480-rw",
-      tags: ["B2B Fresh Supply", "Direct Sourcing", "Bulk Procurement"],
-      impact: "Transforming Supply",
-    },
-    {
-      title: "Jogaan",
-      description:
-        "Product sourcing and selling platform for farmers, providing market intelligence, real-time pricing, order management, and direct connection to buyers across Bangladesh's agricultural markets.",
-      playStoreUrl:
-        "https://play.google.com/store/apps/details?id=com.fashol.agent&hl=en",
-      iconUrl:
-        "https://play-lh.googleusercontent.com/n_VkbTVw9w_SgrpWzL1yI0xAaH2Ji7-nDESM3npeEADhkxGhhPYq6HGWdUrIm3LIP8U=w240-h480-rw",
-      tags: ["Farmer Platform", "Product Sourcing", "Market Intelligence"],
-      impact: "Farmer Empowerment",
-    },
-    {
-      title: "Banijjo",
-      description:
-        "Digital marketplace bringing your shop to customers' fingertips. Easy product listing, smart networking, complete shop control, and instant updates through Fashol's digital platform.",
-      playStoreUrl:
-        "https://play.google.com/store/apps/details?id=com.fashol.banijjo&hl=en",
-      iconUrl:
-        "https://play-lh.googleusercontent.com/Qrn3VrfAxcFWITay2AV8dzKd2Kzo37o4Bljg0u4tsEL12oatrC4kitCsY2znxbQJ7g=w240-h480-rw",
-      tags: ["Digital Marketplace", "Shop Management", "Customer Reach"],
-      impact: "1.5 Cr BDT Sales",
-    },
-  ];
-
-  // Web Platforms
-  const webPlatforms = [
-    {
-      title: "Hyperfarm Global",
-      description:
-        "Full-stack web application designed for the global agricultural supply chain. A comprehensive platform for managing end-to-end B2B operations and transparent sourcing.",
-      url: "https://hyperfarm.global/",
-      icon: <Globe size={24} />,
-      tags: ["Full Stack", "Web Platform", "B2B Agriculture"],
-      impact: "Global Operations",
-    },
-    {
-      title: "Fashol Website",
-      description:
-        "Main customer-facing platform showcasing our B2B ecosystem, connecting farmers and businesses through innovative technology solutions.",
-      url: "https://fashol.com",
-      icon: <Globe size={24} />,
-      tags: ["Website", "Customer Portal", "B2B Ecosystem"],
-      impact: "Digital Presence",
-    },
-    {
-      title: "Fashol B2A Admin Panel",
-      description:
-        "Comprehensive admin interface managing all Fashol applications, providing centralized control over the entire platform ecosystem.",
-      url: "https://b2a.fashol.com/login",
-      icon: <Settings size={24} />,
-      tags: ["Admin Panel", "Platform Control", "B2A Management"],
-      impact: "Operational Control",
-    },
-    {
-      title: "Fashol ERP System",
-      description:
-        "Enterprise resource planning solution managing business operations, inventory, finances, and comprehensive reporting for the entire Fashol ecosystem.",
-      url: "https://erp.fashol.com/login",
-      icon: <BarChart3 size={24} />,
-      tags: ["ERP System", "Business Management", "Analytics"],
-      impact: "Core Business Tool",
-    },
-  ];
-
-  const PlayStoreButton = ({
-    url,
-    iconUrl,
-    appName,
-  }: {
-    url: string;
-    iconUrl: string;
-    appName: string;
-  }) => (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center gap-3 bg-black text-white px-4 py-2.5 rounded-lg hover:bg-gray-800 transition-colors group"
-    >
-      <ImageWithFallback
-        src={iconUrl}
-        alt={`${appName} icon`}
-        className="w-8 h-8 rounded-lg"
-      />
-      <div className="flex flex-col items-start">
-        <span className="text-xs text-gray-300">GET IT ON</span>
-        <span className="font-medium text-sm">Google Play</span>
-      </div>
-      <ExternalLink
-        size={14}
-        className="opacity-70 group-hover:opacity-100 transition-opacity"
-      />
-    </a>
-  );
-
-  const WebPlatformButton = ({
-    url,
-    title,
-  }: {
-    url: string;
-    title: string;
-  }) => (
-    <Button variant="outline" asChild className="w-full">
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2"
-      >
-        <ExternalLink size={16} />
-        Visit {title}
-      </a>
-    </Button>
-  );
-
   return (
-    <section id="projects" className="py-20 bg-muted/30">
+    <section id="projects" className="py-20 bg-muted/30 scroll-mt-20">
       <div className="container mx-auto px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl text-center mb-4">
-            Featured Projects
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Key applications and platforms I've designed and developed,
-            contributing to significant business growth and the complete Fashol
-            B2B ecosystem.
-          </p>
-
-          {/* Mobile Apps Section */}
-          <div className="mb-16">
-            <h3 className="text-xl md:text-2xl mb-8 text-center">
-              Mobile Applications
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {mobileApps.map((app, index) => (
-                <Card
-                  key={index}
-                  className="hover:shadow-lg transition-shadow group h-full flex flex-col"
-                >
-                  <CardHeader>
-                    <div className="flex items-center justify-between mb-4">
-                      <ImageWithFallback
-                        src={app.iconUrl}
-                        alt={`${app.title} icon`}
-                        className="w-12 h-12 rounded-xl"
-                      />
-                      <Badge variant="outline" className="w-fit">
-                        {app.impact}
-                      </Badge>
-                    </div>
-                    <CardTitle className="mb-2">{app.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4 flex-grow flex flex-col">
-                    <p className="text-muted-foreground leading-relaxed text-sm">
-                      {app.description}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {app.tags.map((tag, tagIndex) => (
-                        <Badge
-                          key={tagIndex}
-                          variant="secondary"
-                          className="text-xs"
-                        >
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                    <div className="flex-grow"> </div>
-                    <div className="pt-2">
-                      <PlayStoreButton
-                        url={app.playStoreUrl}
-                        iconUrl={app.iconUrl}
-                        appName={app.title}
-                      />
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-3xl mb-12">
+            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground mb-3">
+              Current product work
+            </p>
+            <h2 className="text-3xl md:text-4xl mb-4">Live products built for real users</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              My current work spans AI-assisted marketing, personal finance,
+              and agritech. Each product calls for a different mix of UX,
+              engineering, rapid prototyping, and direct user understanding.
+            </p>
           </div>
 
-          {/* Web Platforms Section */}
-          <div>
-            <h3 className="text-xl md:text-2xl mb-8 text-center">
-              Web Platforms
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {webPlatforms.map((platform, index) => (
-                <Card
-                  key={index}
-                  className="hover:shadow-lg transition-shadow group h-full flex flex-col"
-                >
+          <div className="grid lg:grid-cols-3 gap-6 mb-12">
+            {liveProjects.map((project) => {
+              const Icon = project.icon;
+
+              return (
+                <Card key={project.title} className="h-full flex flex-col overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                   <CardHeader>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="p-3 bg-primary/10 rounded-xl text-primary">
-                        {platform.icon}
+                    <div className="flex items-start justify-between gap-4 mb-5">
+                      <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                        <Icon size={21} />
                       </div>
-                      <Badge variant="outline" className="w-fit">
-                        {platform.impact}
+                      <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800">
+                        Live
                       </Badge>
                     </div>
-                    <CardTitle className="mb-2">{platform.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4 flex-grow flex flex-col">
-                    <p className="text-muted-foreground leading-relaxed text-sm">
-                      {platform.description}
+                    <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                      {project.type}
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      {platform.tags.map((tag, tagIndex) => (
-                        <Badge
-                          key={tagIndex}
-                          variant="secondary"
-                          className="text-xs"
-                        >
+                    <CardTitle>{project.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex flex-col flex-1">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                      {project.description}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.tags.map((tag) => (
+                        <Badge key={tag} variant="secondary" className="text-xs">
                           {tag}
                         </Badge>
                       ))}
                     </div>
-                    <div className="flex-grow"> </div>
-                    <div className="pt-2">
-                      <WebPlatformButton
-                        url={platform.url}
-                        title={platform.title.replace("Fashol ", "")}
-                      />
+                    <ProjectScreenshots
+                      title={`${project.title} screenshots`}
+                      screenshots={project.screenshots}
+                      compact
+                    />
+                    <div className="mt-auto pt-2">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-medium hover:text-primary/70 transition-colors"
+                      >
+                        {project.linkLabel}
+                        <ExternalLink size={15} />
+                      </a>
                     </div>
                   </CardContent>
                 </Card>
+              );
+            })}
+          </div>
+
+          <div className="rounded-xl border bg-background p-6 md:p-8">
+            <div className="flex items-start gap-4 mb-5">
+              <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
+                <Archive size={19} />
+              </div>
+              <div>
+                <h3 className="text-lg mb-1">Other Fashol systems I worked on</h3>
+                <p className="text-sm text-muted-foreground">
+                  These products are currently unavailable, so they are kept as
+                  a record of my experience rather than presented as live demos.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {archivedFasholWork.map((project) => (
+                <span key={project} className="inline-flex items-center rounded-full border px-3 py-1.5 text-sm text-muted-foreground">
+                  {project}
+                </span>
               ))}
             </div>
           </div>

@@ -1,0 +1,114 @@
+import { Apple, Smartphone, Store } from "lucide-react";
+import ProjectScreenshots, { ProjectScreenshot } from "./ProjectScreenshots";
+import { Badge } from "./ui/badge";
+
+type HighlightedApp = {
+  title: string;
+  status: string;
+  description: string;
+  tags: string[];
+  icon: typeof Smartphone;
+  screenshots: ProjectScreenshot[];
+};
+
+const highlightedApps: HighlightedApp[] = [
+  {
+    title: "Jogaan",
+    status: "Farmer & bepari app · Previous release",
+    description:
+      "A farmer-facing product for checking wholesale prices, comparing price history, finding markets, and following what happened to produce after it entered the supply chain.",
+    tags: ["Agritech", "Android", "Price intelligence"],
+    icon: Smartphone,
+    screenshots: [
+      { src: "/screenshots/jogan 1.png", alt: "Jogaan role selection", device: "mobile" },
+      { src: "/screenshots/jogan 2.png", alt: "Jogaan produce discovery", device: "mobile" },
+      { src: "/screenshots/jogan 3.png", alt: "Jogaan wholesale price and history view", device: "mobile" },
+      { src: "/screenshots/jogan 7.png", alt: "Jogaan wholesale market list", device: "mobile" },
+      { src: "/screenshots/jogan 10.png", alt: "Jogaan sale history", device: "mobile" },
+    ],
+  },
+  {
+    title: "Banijjo",
+    status: "Aarot operations app · Previous release",
+    description:
+      "The aarot-side workflow connected to Jogaan: receive produce, capture weight from a digital scale or manual input, manage inventory, record sales, and send updates back to farmers.",
+    tags: ["Aarot operations", "Inventory", "POS + SMS"],
+    icon: Store,
+    screenshots: [
+      { src: "/screenshots/redacted/banijjo-1.png", alt: "Banijjo sales list with phone numbers blurred", device: "mobile" },
+      { src: "/screenshots/redacted/banijjo-4.png", alt: "Banijjo inventory agents with phone numbers blurred", device: "mobile" },
+      { src: "/screenshots/banijjo 3.png", alt: "Banijjo inventory view", device: "mobile" },
+      { src: "/screenshots/banijjo 5.png", alt: "Banijjo daily financial summary", device: "mobile" },
+      { src: "/screenshots/redacted/banijjo-6.png", alt: "Banijjo requests with phone numbers blurred", device: "mobile" },
+    ],
+  },
+  {
+    title: "Hyperfarm",
+    status: "Published on Google Play + Apple App Store",
+    description:
+      "A consumer shopping app I helped bring from product idea to published mobile experience, with catalog browsing, favorites, cart, checkout, order history, and account flows.",
+    tags: ["Android", "iOS", "Commerce"],
+    icon: Apple,
+    screenshots: [
+      { src: "/screenshots/hyper farm 2.png", alt: "Hyperfarm product listing", device: "mobile" },
+      { src: "/screenshots/hyper farm 4.png", alt: "Hyperfarm product catalog", device: "mobile" },
+      { src: "/screenshots/hyper farm 6.png", alt: "Hyperfarm order history", device: "mobile" },
+      { src: "/screenshots/redacted/hyper-farm-7.png", alt: "Hyperfarm account with phone number blurred", device: "mobile" },
+      { src: "/screenshots/hyper farm 9.png", alt: "Hyperfarm checkout and payment", device: "mobile" },
+    ],
+  },
+];
+
+export default function HighlightedApps() {
+  return (
+    <section id="mobile-apps" className="py-20 scroll-mt-20">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-3xl mb-10">
+            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground mb-3">
+              Highlighted mobile work
+            </p>
+            <h2 className="text-3xl md:text-4xl mb-4">Three apps, three different user needs</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              A public screenshot selection from Jogaan, Banijjo, and Hyperfarm. I worked across product thinking, UX, UI, mobile development, release, and feedback—not only one narrow role.
+            </p>
+            <p className="text-xs text-muted-foreground mt-4">
+              Phone numbers are blurred in screenshots that contain operational contact details.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-6">
+            {highlightedApps.map(({ title, status, description, tags, icon: Icon, screenshots }) => (
+              <article key={title} className="rounded-xl border bg-card p-6 flex flex-col">
+                <div className="flex items-start justify-between gap-4 mb-5">
+                  <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                    <Icon size={21} />
+                  </div>
+                  <p className="max-w-[70%] text-right text-xs text-muted-foreground leading-snug">
+                    {status}
+                  </p>
+                </div>
+                <h3 className="text-2xl mb-3">{title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                  {description}
+                </p>
+                <div className="flex flex-wrap gap-2 mb-1">
+                  {tags.map((tag) => (
+                    <Badge key={tag} variant="secondary" className="text-xs">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+                <ProjectScreenshots
+                  title={`${title} screens`}
+                  screenshots={screenshots}
+                  compact
+                />
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

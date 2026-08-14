@@ -3,12 +3,14 @@ import { Badge } from "./ui/badge";
 
 export default function About() {
   const skills = [
+    "Adaptability",
     "UI/UX Design",
+    "UX Engineering",
     "Mobile App Development",
     "Product Strategy",
-    "Team Leadership",
-    "Customer Research",
+    "Direct User Research",
     "Rapid Prototyping",
+    "Prompt Engineering",
     "React",
     "React Native",
     "Node.js",
@@ -20,28 +22,28 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-20 bg-muted/30">
+    <section id="about" className="py-20 bg-muted/30 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl text-center mb-12">About Me</h2>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-2xl mb-4">Quick, Adaptive and Execute</h3>
+              <h3 className="text-2xl mb-4">Adapt quickly. Build what matters.</h3>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                I'm passionate about building tech products from their ideation
-                stage to serving real users. My journey includes ideation,
-                research, prototyping, design, development, testing, deployment,
-                feedback collection, and continuous improvement.
+                Over 3+ years at Fashol, my work evolved from UI design into UX
+                engineering, mobile app development, product thinking, and
+                AI-assisted delivery. I use prompt engineering to explore and
+                prototype faster, then apply product judgment to turn an idea
+                into something people can actually use.
               </p>
 
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                At Fashol DotCom Limited, I've had the opportunity to work
-                directly with customers, conduct in-depth interviews, and
-                analyze pain points to create solutions that generate real
-                business value. I solely designed the UI/UX of an app for
-                non-tech-savvy users, which resulted in 1.5 crore BDT in sales
-                within just 3 months.
+                My process stays close to the user: ideate, design, develop,
+                release, listen, and return to the idea with better evidence. I
+                have worked directly with farmers, beparis, shop owners, and B2B
+                customers—watching how they work, hearing their feedback, and
+                translating it into simpler product decisions.
               </p>
 
               <p className="text-muted-foreground leading-relaxed">
@@ -60,6 +62,14 @@ export default function About() {
                       {skill}
                     </Badge>
                   ))}
+                </div>
+                <div className="mt-6 pt-6 border-t">
+                  <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
+                    Continuous product loop
+                  </p>
+                  <p className="font-medium leading-relaxed">
+                    Ideate → Design → Develop → Release → Feedback → Ideate
+                  </p>
                 </div>
               </CardContent>
             </Card>
