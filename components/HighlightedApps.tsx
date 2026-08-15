@@ -84,12 +84,12 @@ export default function HighlightedApps() {
 
           <div className="grid lg:grid-cols-3 gap-6">
             {highlightedApps.map(({ title, status, description, tags, icon: Icon, screenshots }) => (
-              <article key={title} className="rounded-xl border bg-card p-6 flex flex-col">
+              <article key={title} className="min-w-0 rounded-xl border bg-card p-6 flex flex-col">
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                     <Icon size={21} />
                   </div>
-                  <p className="max-w-[70%] text-right text-xs text-muted-foreground leading-snug">
+                  <p className="min-w-0 max-w-[70%] text-right text-xs text-muted-foreground leading-snug break-words">
                     {status}
                   </p>
                 </div>

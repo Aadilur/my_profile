@@ -53,6 +53,19 @@
   * {
     @apply border-border;
   }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  :where(.flex, .grid) > * {
+    min-width: 0;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     text-rendering: optimizeLegibility;

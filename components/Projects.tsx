@@ -113,7 +113,7 @@ export default function Projects() {
               const Icon = project.icon;
 
               return (
-                <Card key={project.title} className="h-full flex flex-col overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+                <Card key={project.title} className="min-w-0 h-full flex flex-col overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-4 mb-5">
                       <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">

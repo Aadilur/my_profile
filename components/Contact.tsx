@@ -55,7 +55,7 @@ export default function Contact() {
               <a
                 href={`mailto:${email}`}
                 onClick={() => logContactClick("email")}
-                className="inline-flex items-center gap-2 hover:text-primary-foreground transition-colors"
+                className="min-w-0 inline-flex items-center gap-2 break-words hover:text-primary-foreground transition-colors"
               >
                 <Mail size={15} />
                 {email}
@@ -65,12 +65,12 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => logContactClick("github")}
-                className="inline-flex items-center gap-2 hover:text-primary-foreground transition-colors"
+                className="min-w-0 inline-flex items-center gap-2 break-words hover:text-primary-foreground transition-colors"
               >
                 <Github size={15} />
                 github.com/Aadilur
               </a>
-              <span className="inline-flex items-center gap-2">
+              <span className="min-w-0 inline-flex items-center gap-2 break-words">
                 <MapPin size={15} />
                 Dhamrai, Dhaka, Bangladesh
               </span>
