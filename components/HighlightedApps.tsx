@@ -66,14 +66,14 @@ const highlightedApps: HighlightedApp[] = [
 
 export default function HighlightedApps() {
   return (
-    <section id="mobile-apps" className="py-20 scroll-mt-20">
+    <section id="mobile-apps" className="py-20 md:py-28 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-3xl mb-10">
-            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground mb-3">
+            <p className="section-kicker mb-4">
               Highlighted mobile work
             </p>
-            <h2 className="text-3xl md:text-4xl mb-4">Three apps, three different user needs</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">Three apps, three different user needs</h2>
             <p className="text-muted-foreground leading-relaxed">
               A public screenshot selection from Jogaan, Banijjo, and Hyperfarm. I worked across product thinking, UX, UI, mobile development, release, and feedback—not only one narrow role.
             </p>
@@ -84,7 +84,7 @@ export default function HighlightedApps() {
 
           <div className="grid lg:grid-cols-3 gap-6">
             {highlightedApps.map(({ title, status, description, tags, icon: Icon, screenshots }) => (
-              <article key={title} className="min-w-0 rounded-xl border bg-card p-6 flex flex-col">
+              <article key={title} className="min-w-0 rounded-xl border border-border/80 bg-card p-6 flex flex-col shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                     <Icon size={21} />
@@ -93,7 +93,7 @@ export default function HighlightedApps() {
                     {status}
                   </p>
                 </div>
-                <h3 className="text-2xl mb-3">{title}</h3>
+                <h3 className="text-2xl font-semibold tracking-tight mb-3">{title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                   {description}
                 </p>

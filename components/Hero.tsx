@@ -28,12 +28,12 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" className="min-h-screen flex items-center justify-center relative overflow-hidden scroll-mt-20">
+    <section id="top" className="hero-surface min-h-screen flex items-center justify-center relative overflow-hidden scroll-mt-20">
       {/* Floating Tech Icons Background with Glass Overlay */}
       <FloatingTechIcons />
 
       {/* Main Content */}
-      <div className="container mx-auto px-4 py-20 relative z-10">
+      <div className="container mx-auto px-4 py-24 md:py-32 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <div className="mb-8">
             <ImageWithFallback
@@ -43,15 +43,15 @@ export default function Hero() {
             />
           </div>
 
-          <h1 className="text-4xl md:text-6xl mb-4 text-shadow-lg">
+          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-5 text-shadow-lg">
             Hi, I'm <span className="text-primary">Adil</span>
           </h1>
 
-          <h2 className="text-xl md:text-2xl text-muted-foreground mb-6">
+          <h2 className="text-xl md:text-2xl font-medium tracking-tight text-muted-foreground mb-7">
             User Experience Engineer & Product Builder
           </h2>
 
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base md:text-lg text-muted-foreground mb-9 max-w-2xl mx-auto leading-relaxed">
             3+ years of adapting across UI design, UX engineering, mobile app
             development, and prompt engineering—turning ideas into useful
             products and improving them with direct user feedback.
@@ -66,7 +66,7 @@ export default function Hero() {
               }
               aria-label="Open Adil's GitHub profile"
               title="GitHub"
-              className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
+              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
             >
               <Github size={20} />
             </Button>
@@ -81,7 +81,7 @@ export default function Hero() {
               }
               aria-label="Open Adil's LinkedIn profile"
               title="LinkedIn"
-              className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
+              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
             >
               <Linkedin size={20} />
             </Button>
@@ -91,7 +91,7 @@ export default function Hero() {
               onClick={() => { window.location.href = "mailto:adolrashid73@gmail.com"; }}
               aria-label="Email Adil"
               title="Email"
-              className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
+              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
             >
               <Mail size={20} />
             </Button>
@@ -101,7 +101,7 @@ export default function Hero() {
               onClick={openWhatsApp}
               aria-label="Message Adil on WhatsApp"
               title="WhatsApp"
-              className="transition-transform hover:scale-110 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30"
+              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
             >
               <MessageCircle size={20} />
             </Button>
@@ -118,7 +118,7 @@ export default function Hero() {
             <Button
               variant="outline"
               size="lg"
-              className="px-8 transition-transform hover:scale-105 bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30 shadow-xl"
+              className="px-8 transition-transform hover:scale-105 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card shadow-xl"
               onClick={openWhatsApp}
             >
               Get In Touch

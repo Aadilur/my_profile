@@ -7,16 +7,16 @@ const whatsappUrl = "https://wa.me/8801874427853";
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-20 bg-background scroll-mt-20">
+    <section id="contact" className="py-20 md:py-28 bg-background scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto">
-          <div className="rounded-2xl bg-primary text-primary-foreground px-6 py-10 md:px-12 md:py-14">
+          <div className="rounded-2xl bg-primary text-primary-foreground px-6 py-10 md:px-12 md:py-14 shadow-xl shadow-primary/10">
             <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end">
               <div className="max-w-2xl">
-                <p className="text-sm uppercase tracking-[0.18em] text-primary-foreground/60 mb-3">
+                <p className="section-kicker section-kicker-on-primary mb-4">
                   Contact
                 </p>
-                <h2 className="text-3xl md:text-4xl mb-4">Let&apos;s build something useful</h2>
+                <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">Let&apos;s build something useful</h2>
                 <p className="text-primary-foreground/70 leading-relaxed">
                   I&apos;m open to product, UX engineering, and mobile opportunities where
                   understanding users and shipping practical solutions both matter.

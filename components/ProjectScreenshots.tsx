@@ -53,9 +53,9 @@ export default function ProjectScreenshots({
   }
 
   return (
-    <div className={compact ? "mb-6" : "mt-10"}>
+    <div className={`min-w-0 ${compact ? "mb-6" : "mt-10"}`}>
       <p className="text-sm font-medium mb-4">{title}</p>
-      <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
+      <div className="grid grid-cols-2 gap-3 pb-3 sm:flex sm:gap-4 sm:overflow-x-auto snap-x snap-mandatory">
         {screenshots.map((screenshot, index) => {
           const isMobile = screenshot.device !== "desktop";
 
@@ -66,8 +66,8 @@ export default function ProjectScreenshots({
               onClick={() => setActiveIndex(index)}
               className={`group relative shrink-0 overflow-hidden border bg-muted snap-start ${
                 isMobile
-                  ? `${compact ? "w-32" : "w-40"} rounded-[1.35rem] p-1.5`
-                  : `${compact ? "w-64" : "w-72"} rounded-lg p-1`
+                  ? `${compact ? "w-full sm:w-32" : "w-full sm:w-40"} rounded-[1.35rem] p-1.5`
+                  : `${compact ? "w-full sm:w-64" : "w-full sm:w-72"} rounded-lg p-1`
               }`}
               aria-label={`View ${screenshot.alt}`}
             >
@@ -76,7 +76,7 @@ export default function ProjectScreenshots({
                 alt={screenshot.alt}
                 loading="lazy"
                 decoding="async"
-                className={`w-full object-cover ${
+                className={`block w-full max-w-full object-cover ${
                   isMobile ? "aspect-[9/19.5] rounded-[1rem]" : "aspect-video rounded-md"
                 }`}
               />

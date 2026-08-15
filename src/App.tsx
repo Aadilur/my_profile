@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { analytics } from "../lib/firebase";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
+import ReadingGuide from "../components/ReadingGuide";
 import About from "../components/About";
 import Experience from "../components/Experience";
 import JogaanStory from "../components/JogaanStory";
@@ -24,6 +25,7 @@ export default function App() {
     <div className="min-h-screen">
       <Header />
       <Hero />
+      <ReadingGuide />
       <Projects />
       <HighlightedApps />
       <JogaanStory />

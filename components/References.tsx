@@ -24,14 +24,14 @@ const references = [
 
 export default function References() {
   return (
-    <section id="references" className="py-20 bg-muted/30 scroll-mt-20">
+    <section id="references" className="py-20 md:py-28 bg-muted/30 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto">
           <div className="max-w-2xl mb-10">
-            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground mb-3">
+            <p className="section-kicker mb-4">
               Professional references
             </p>
-            <h2 className="text-3xl md:text-4xl mb-4">People who know my work</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">People who know my work</h2>
             <p className="text-muted-foreground leading-relaxed">
               Leaders and collaborators who can speak to my contribution,
               adaptability, and product work at Fashol.
@@ -42,7 +42,7 @@ export default function References() {
             {references.map((reference, index) => (
               <article
                 key={reference.name}
-                className={`rounded-xl border bg-background p-6 shadow-sm ${
+                className={`rounded-xl border border-border/80 bg-card p-6 shadow-sm transition-shadow hover:shadow-md ${
                   index === 0 ? "border-primary/25" : ""
                 }`}
               >

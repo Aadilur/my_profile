@@ -27,12 +27,12 @@ const farmerBenefits = [
 
 export default function JogaanStory() {
   return (
-    <section id="jogaan" className="py-20 scroll-mt-20">
+    <section id="jogaan" className="py-20 md:py-28 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto">
           <div className="max-w-3xl mb-10">
-            <Badge variant="secondary" className="mb-4">Jogaan + Banijjo</Badge>
-            <h2 className="text-3xl md:text-4xl mb-5">
+            <Badge variant="secondary" className="mb-5 bg-accent text-accent-foreground">Jogaan + Banijjo</Badge>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
               One connected product for farmers and aarots
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -57,7 +57,7 @@ export default function JogaanStory() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <div className="rounded-xl border p-6">
+            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <Smartphone size={20} />
                 <h3 className="text-xl">Jogaan</h3>
@@ -69,7 +69,7 @@ export default function JogaanStory() {
               </p>
             </div>
 
-            <div className="rounded-xl border p-6">
+            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-4">
                 <Store size={20} />
                 <h3 className="text-xl">Banijjo MVP</h3>

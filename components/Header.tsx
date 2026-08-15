@@ -14,12 +14,12 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <a href="#top" className="text-lg font-medium tracking-tight">Md Adilur Rashid</a>
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/80 shadow-sm">
+      <div className="container mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
+        <a href="#top" className="text-lg font-semibold tracking-tight">Md Adilur Rashid</a>
         
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm">
+        <nav className="hidden lg:flex items-center gap-6 text-sm text-muted-foreground">
           <a href="#projects" className="hover:text-primary/60 transition-colors">Work</a>
           <a href="#jogaan" className="hover:text-primary/60 transition-colors">Jogaan Case Study</a>
           <a href="#experience" className="hover:text-primary transition-colors">Experience</a>

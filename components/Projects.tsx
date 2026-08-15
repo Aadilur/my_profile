@@ -93,14 +93,14 @@ const archivedFasholWork = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 bg-muted/30 scroll-mt-20">
+    <section id="projects" className="py-20 md:py-28 bg-muted/30 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-3xl mb-12">
-            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground mb-3">
+            <p className="section-kicker mb-4">
               Current product work
             </p>
-            <h2 className="text-3xl md:text-4xl mb-4">Live products built for real users</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">Live products built for real users</h2>
             <p className="text-muted-foreground leading-relaxed">
               My current work spans AI-assisted marketing, personal finance,
               and agritech. Each product calls for a different mix of UX,
@@ -113,7 +113,7 @@ export default function Projects() {
               const Icon = project.icon;
 
               return (
-                <Card key={project.title} className="min-w-0 h-full flex flex-col overflow-hidden shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+                <Card key={project.title} className="min-w-0 h-full flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-4 mb-5">
                       <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
@@ -161,7 +161,7 @@ export default function Projects() {
             })}
           </div>
 
-          <div className="rounded-xl border bg-background p-6 md:p-8">
+          <div className="rounded-xl border border-border/80 bg-card p-6 md:p-8 shadow-sm">
             <div className="flex items-start gap-4 mb-5">
               <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
                 <Archive size={19} />

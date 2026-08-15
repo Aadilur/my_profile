@@ -14,14 +14,14 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-20 scroll-mt-20">
+    <section id="experience" className="py-20 md:py-28 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <div className="max-w-2xl mb-12">
-            <p className="text-sm uppercase tracking-[0.18em] text-muted-foreground mb-3">
+            <p className="section-kicker mb-4">
               Experience
             </p>
-            <h2 className="text-3xl md:text-4xl mb-4">How my role evolved</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">How my role evolved</h2>
             <p className="text-muted-foreground leading-relaxed">
               I moved wherever the product needed me—from visual design to
               research, UX engineering, mobile development, and release.
