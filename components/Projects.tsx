@@ -1,5 +1,4 @@
 import { Archive, ExternalLink, Globe2, Sparkles, Wallet } from "lucide-react";
-import { Badge } from "./ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import ProjectScreenshots, { ProjectScreenshot } from "./ProjectScreenshots";
 
@@ -93,14 +92,11 @@ const archivedFasholWork = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 md:py-28 bg-muted/30 scroll-mt-20">
+    <section id="projects" className="section-rule py-20 md:py-28 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="max-w-3xl mb-12">
-            <p className="section-kicker mb-4">
-              Current product work
-            </p>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">Live products built for real users</h2>
+          <div className="max-w-3xl mb-8">
+            <h2 className="text-3xl md:text-4xl font-semibold mb-5">Live products built for real users</h2>
             <p className="text-muted-foreground leading-relaxed">
               My current work spans AI-assisted marketing, personal finance,
               and agritech. Each product calls for a different mix of UX,
@@ -113,30 +109,27 @@ export default function Projects() {
               const Icon = project.icon;
 
               return (
-                <Card key={project.title} className="min-w-0 h-full flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+                <Card key={project.title} className="min-w-0 h-full flex flex-col overflow-hidden">
                   <CardHeader>
-                    <div className="flex items-start justify-between gap-4 mb-5">
-                      <div className="w-11 h-11 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                        <Icon size={21} />
+                    <div className="flex items-center justify-between gap-3 mb-1">
+                      <div className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
+                        <Icon size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                        <span>{project.type}</span>
                       </div>
-                      <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800">
+                      <span className="inline-flex items-center gap-2 text-sm text-emerald-700">
+                        <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
                         Live
-                      </Badge>
+                      </span>
                     </div>
-                    <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
-                      {project.type}
-                    </p>
                     <CardTitle>{project.title}</CardTitle>
                   </CardHeader>
                   <CardContent className="flex flex-col flex-1">
                     <p className="text-sm text-muted-foreground leading-relaxed mb-5">
                       {project.description}
                     </p>
-                    <div className="flex flex-wrap gap-2 mb-6">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 mb-6 text-xs text-muted-foreground">
                       {project.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary" className="text-xs">
-                          {tag}
-                        </Badge>
+                        <span key={tag}>{tag}</span>
                       ))}
                     </div>
                     <ProjectScreenshots
@@ -161,11 +154,9 @@ export default function Projects() {
             })}
           </div>
 
-          <div className="rounded-xl border border-border/80 bg-card p-6 md:p-8 shadow-sm">
-            <div className="flex items-start gap-4 mb-5">
-              <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center shrink-0">
-                <Archive size={19} />
-              </div>
+          <div className="rounded-xl border border-border/80 bg-card p-6 md:p-8">
+            <div className="flex items-start gap-3 mb-5">
+              <Archive size={18} className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
               <div>
                 <h3 className="text-lg mb-1">Other Fashol systems I worked on</h3>
                 <p className="text-sm text-muted-foreground">
@@ -174,9 +165,9 @@ export default function Projects() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {archivedFasholWork.map((project) => (
-                <span key={project} className="inline-flex items-center rounded-full border px-3 py-1.5 text-sm text-muted-foreground">
+                <span key={project} className="border-t border-border/70 pt-3 text-sm text-muted-foreground">
                   {project}
                 </span>
               ))}

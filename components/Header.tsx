@@ -14,9 +14,9 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-md border-b border-border/80 shadow-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border/80">
       <div className="container mx-auto px-4 py-3 md:py-4 flex justify-between items-center">
-        <a href="#top" className="text-lg font-semibold tracking-tight">Md Adilur Rashid</a>
+        <a href="#top" className="text-lg font-semibold">Md Adilur Rashid</a>
         
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6 text-sm text-muted-foreground">
@@ -77,23 +77,19 @@ export default function Header() {
                   
                   <Button
                     variant="ghost"
-                    className="w-full justify-start gap-3 h-12"
+                    className="w-full justify-start h-10"
                     onClick={() => handleMenuAction(handlePreviewCV)}
                   >
-                    <div className="w-8 h-8 bg-primary/10 rounded-md flex items-center justify-center">
-                      <Eye size={16} className="text-primary" />
-                    </div>
+                    <Eye size={16} className="text-primary" />
                     <span>Preview CV</span>
                   </Button>
                   
                   <Button
                     variant="ghost"
-                    className="w-full justify-start gap-3 h-12"
+                    className="w-full justify-start h-10"
                     onClick={() => handleMenuAction(handleDownloadCV)}
                   >
-                    <div className="w-8 h-8 bg-primary/10 rounded-md flex items-center justify-center">
-                      <Download size={16} className="text-primary" />
-                    </div>
+                    <Download size={16} className="text-primary" />
                     <span>Download CV</span>
                   </Button>
                 </div>

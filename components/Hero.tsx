@@ -1,7 +1,6 @@
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Button } from "./ui/button";
 import { Linkedin, Mail, MessageCircle, Github } from "lucide-react";
-import FloatingTechIcons from "./FloatingTechIcons";
 
 const profileImage = "/adil_rounded_border.webp";
 
@@ -29,9 +28,6 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero-surface min-h-screen flex items-center justify-center relative overflow-hidden scroll-mt-20">
-      {/* Floating Tech Icons Background with Glass Overlay */}
-      <FloatingTechIcons />
-
       {/* Main Content */}
       <div className="container mx-auto px-4 py-24 md:py-32 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
@@ -39,22 +35,22 @@ export default function Hero() {
             <ImageWithFallback
               src={profileImage}
               alt="Md. Adilur Rashid"
-              className="w-36 h-36 md:w-40 md:h-40 rounded-full mx-auto mb-6 object-cover border-4 border-white shadow-xl backdrop-blur-sm"
+              className="w-36 h-36 md:w-40 md:h-40 rounded-full mx-auto mb-6 object-cover border border-border"
             />
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-5 text-shadow-lg">
+          <h1 className="text-4xl md:text-6xl font-semibold mb-5">
             Hi, I'm <span className="text-primary">Adil</span>
           </h1>
 
-          <h2 className="text-xl md:text-2xl font-medium tracking-tight text-muted-foreground mb-7">
+          <h2 className="text-xl md:text-2xl font-medium text-muted-foreground mb-7">
             User Experience Engineer & Product Builder
           </h2>
 
           <p className="text-base md:text-lg text-muted-foreground mb-9 max-w-2xl mx-auto leading-relaxed">
             3+ years of adapting across UI design, UX engineering, mobile app
-            development, and prompt engineering—turning ideas into useful
-            products and improving them with direct user feedback.
+            development, and prompt engineering. I turn ideas into useful
+            products and improve them with direct user feedback.
           </p>
 
           <div className="flex justify-center gap-4 mb-8">
@@ -66,7 +62,7 @@ export default function Hero() {
               }
               aria-label="Open Adil's GitHub profile"
               title="GitHub"
-              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
+              className="bg-background border-border hover:bg-muted"
             >
               <Github size={20} />
             </Button>
@@ -81,7 +77,7 @@ export default function Hero() {
               }
               aria-label="Open Adil's LinkedIn profile"
               title="LinkedIn"
-              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
+              className="bg-background border-border hover:bg-muted"
             >
               <Linkedin size={20} />
             </Button>
@@ -91,7 +87,7 @@ export default function Hero() {
               onClick={() => { window.location.href = "mailto:adolrashid73@gmail.com"; }}
               aria-label="Email Adil"
               title="Email"
-              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
+              className="bg-background border-border hover:bg-muted"
             >
               <Mail size={20} />
             </Button>
@@ -101,7 +97,7 @@ export default function Hero() {
               onClick={openWhatsApp}
               aria-label="Message Adil on WhatsApp"
               title="WhatsApp"
-              className="transition-transform hover:scale-110 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card"
+              className="bg-background border-border hover:bg-muted"
             >
               <MessageCircle size={20} />
             </Button>
@@ -110,7 +106,7 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              className="px-8 transition-transform hover:scale-105 shadow-xl"
+              className="px-8"
               onClick={scrollToProjects}
             >
               View My Work
@@ -118,7 +114,7 @@ export default function Hero() {
             <Button
               variant="outline"
               size="lg"
-              className="px-8 transition-transform hover:scale-105 bg-card/70 backdrop-blur-sm border-border/70 hover:bg-card shadow-xl"
+              className="px-8 bg-background border-border hover:bg-muted"
               onClick={openWhatsApp}
             >
               Get In Touch

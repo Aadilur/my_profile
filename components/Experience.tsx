@@ -1,11 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
 import { Building, Calendar, Repeat2, TrendingUp } from "lucide-react";
 
 export default function Experience() {
   const achievements = [
     "Adapted from UI designer to UX engineer, mobile app developer, and AI-assisted product builder as the business needed",
-    "Turned ideas into working releases through a continuous ideate → design → develop → release → feedback loop",
+    "Turned ideas into working releases through a continuous cycle of ideation, design, development, release, and feedback",
     "Worked directly with farmers, beparis, shop owners, and B2B customers to turn field feedback into product decisions",
     "Solely designed the UI/UX of an app for non-tech-savvy users, contributing to BDT 1.5 crore in sales within 3 months",
     "Helped take Hyperfarm from product idea to a published mobile app on both Google Play and the Apple App Store",
@@ -14,16 +13,13 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-20 md:py-28 scroll-mt-20">
+    <section id="experience" className="section-rule py-20 md:py-28 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <div className="max-w-2xl mb-12">
-            <p className="section-kicker mb-4">
-              Experience
-            </p>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-5">How my role evolved</h2>
+          <div className="max-w-2xl mb-8">
+            <h2 className="text-3xl md:text-4xl font-semibold mb-5">How my role evolved</h2>
             <p className="text-muted-foreground leading-relaxed">
-              I moved wherever the product needed me—from visual design to
+              I moved wherever the product needed me, from visual design to
               research, UX engineering, mobile development, and release.
             </p>
           </div>
@@ -33,20 +29,20 @@ export default function Experience() {
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                 <div>
                   <CardTitle className="flex items-center gap-2 mb-2">
-                    <Building size={20} />
-                    UI/UX Designer → User Experience Engineer
+                    <Building size={18} className="shrink-0" aria-hidden="true" />
+                    UI/UX Designer, now User Experience Engineer
                   </CardTitle>
                   <p className="text-lg text-primary">Fashol Dotcom Limited</p>
                 </div>
-                <Badge variant="outline" className="flex items-center gap-1">
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Calendar size={14} />
                   Jul 2023 - Present · 3+ years
-                </Badge>
+                </p>
               </div>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                I grew with the problems at Fashol—moving across design,
+                I grew with the problems at Fashol, moving across design,
                 research, engineering, mobile development, and product delivery.
                 My responsibility extended beyond screens: understand the field,
                 build the right solution quickly, release it, and learn directly
@@ -59,7 +55,7 @@ export default function Experience() {
                   How I work
                 </p>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Ideate → Design → Develop → Release → Feedback → Ideate
+                  Ideate, design, develop, release, gather feedback, and repeat.
                 </p>
               </div>
               
@@ -81,7 +77,7 @@ export default function Experience() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Building size={20} />
+                <Building size={18} className="shrink-0" aria-hidden="true" />
                 Freelance Mobile App Developer
               </CardTitle>
               <p className="text-muted-foreground">Various Marketplaces</p>

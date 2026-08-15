@@ -5,7 +5,7 @@ const guideLinks = [
     href: "#projects",
     title: "What have I actually shipped?",
     description:
-      "Live AI, personal finance, and agritech products—with the work on screen.",
+      "Live AI, personal finance, and agritech products with the work on screen.",
     icon: Rocket,
   },
   {
@@ -19,7 +19,7 @@ const guideLinks = [
     href: "#experience",
     title: "How do I turn insight into a product?",
     description:
-      "My feedback-led loop: ideate, design, develop, release, listen, repeat.",
+      "My feedback led loop: ideate, design, develop, release, listen, and repeat.",
     icon: Briefcase,
   },
   {
@@ -35,25 +35,22 @@ export default function ReadingGuide() {
   return (
     <section
       aria-labelledby="reading-guide-title"
-      className="relative bg-muted/30 py-16 md:py-20"
+      className="section-rule py-16 md:py-20"
     >
       <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
+        <div className="mx-auto max-w-5xl overflow-hidden rounded-xl border border-border/80 bg-card">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
             <div className="bg-foreground px-6 py-9 text-background md:px-10 md:py-12">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-background/55">
-                Your shortest path
-              </p>
               <h2
                 id="reading-guide-title"
-                className="mb-5 text-3xl font-semibold tracking-tight md:text-4xl"
+                className="mb-5 text-3xl font-semibold md:text-4xl"
               >
                 You don&apos;t need to read everything.
               </h2>
               <p className="max-w-md leading-relaxed text-background/70">
                 I know this portfolio has a lot to say. You don&apos;t know me
                 yet, and your time matters. Start with the question you need
-                answered, I&apos;ll take you straight to the evidence.
+                answered. I&apos;ll take you straight to the evidence.
               </p>
             </div>
 
@@ -65,11 +62,9 @@ export default function ReadingGuide() {
                 <a
                   key={href}
                   href={href}
-                  className="group flex items-start gap-4 py-6 transition-colors hover:text-primary"
+                  className="group flex items-start gap-3 py-5 transition-colors hover:text-primary"
                 >
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Icon size={17} aria-hidden="true" />
-                  </span>
+                  <Icon size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-medium leading-snug">
                       {title}

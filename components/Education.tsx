@@ -1,26 +1,25 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
 import { GraduationCap, Calendar, Target } from "lucide-react";
 
 export default function Education() {
   return (
-    <section id="education" className="py-20 md:py-28 scroll-mt-20">
+    <section id="education" className="section-rule py-20 md:py-28 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-center mb-14">Education & Vision</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold text-center mb-10">Education & Vision</h2>
           
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 gap-6 mb-10">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <GraduationCap size={20} />
+                  <GraduationCap size={18} className="shrink-0" aria-hidden="true" />
                   Diploma in Computer Science & Engineering
                 </CardTitle>
                 <p className="text-primary">National Institute of Engineering and Technology</p>
-                <Badge variant="outline" className="w-fit flex items-center gap-1">
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Calendar size={14} />
                   2016 - 2021
-                </Badge>
+                </p>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
@@ -33,13 +32,13 @@ export default function Education() {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <GraduationCap size={20} />
+                  <GraduationCap size={18} className="shrink-0" aria-hidden="true" />
                   BSc in Computer Science & Engineering
                 </CardTitle>
                 <p className="text-primary">Northern University Bangladesh</p>
-                <Badge variant="outline" className="w-fit">
+                <p className="text-sm text-muted-foreground">
                   5th/9th Semester (Hiatus)
-                </Badge>
+                </p>
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
@@ -50,10 +49,10 @@ export default function Education() {
             </Card>
           </div>
           
-            <Card className="border-primary/20 bg-primary/5 shadow-md">
+            <Card className="border-primary/20 bg-primary/5">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-primary">
-                <Target size={20} />
+                <Target size={18} className="shrink-0" aria-hidden="true" />
                 Future Vision
               </CardTitle>
             </CardHeader>

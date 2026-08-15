@@ -10,7 +10,6 @@ import {
   Store,
   Users,
 } from "lucide-react";
-import { Badge } from "./ui/badge";
 
 const impact = [
   { value: "35,000+", label: "phone-verified installs", icon: Users },
@@ -27,13 +26,12 @@ const farmerBenefits = [
 
 export default function JogaanStory() {
   return (
-    <section id="jogaan" className="py-20 md:py-28 scroll-mt-20">
+    <section id="jogaan" className="section-rule py-20 md:py-28 scroll-mt-20">
       <div className="container mx-auto px-4">
         <div className="max-w-5xl mx-auto">
-          <div className="max-w-3xl mb-10">
-            <Badge variant="secondary" className="mb-5 bg-accent text-accent-foreground">Jogaan + Banijjo</Badge>
-            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-6">
-              One connected product for farmers and aarots
+          <div className="max-w-3xl mb-8">
+            <h2 className="text-3xl md:text-4xl font-semibold mb-6">
+              Jogaan and Banijjo, one connected product for farmers and aarots
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Jogaan and Banijjo were two parts of the same workflow. Jogaan
@@ -49,15 +47,17 @@ export default function JogaanStory() {
                 key={value}
                 className={`py-6 ${index > 0 ? "sm:border-l sm:pl-6" : ""}`}
               >
-                <Icon size={19} className="text-muted-foreground mb-3" />
-                <p className="text-2xl font-medium">{value}</p>
+                <div className="flex items-center gap-2 mb-1">
+                  <Icon size={16} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <p className="text-2xl font-medium">{value}</p>
+                </div>
                 <p className="text-sm text-muted-foreground">{label}</p>
               </div>
             ))}
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 mb-12">
-            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-sm">
+            <div className="rounded-xl border border-border/80 bg-card p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Smartphone size={20} />
                 <h3 className="text-xl">Jogaan</h3>
@@ -69,7 +69,7 @@ export default function JogaanStory() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-6 shadow-sm">
+            <div className="rounded-xl border border-border/80 bg-card p-6">
               <div className="flex items-center gap-3 mb-4">
                 <Store size={20} />
                 <h3 className="text-xl">Banijjo MVP</h3>
@@ -103,7 +103,7 @@ export default function JogaanStory() {
             </div>
 
             <blockquote className="rounded-xl bg-muted p-6 md:p-8">
-              <Heart size={21} className="mb-5" />
+              <Heart size={18} className="mb-3" aria-hidden="true" />
               <p className="text-xl leading-relaxed mb-4">
                 I cannot forget the farmers who cried with happiness when they
                 could finally see that their produce had been received and sold.

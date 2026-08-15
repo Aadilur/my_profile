@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
 export type ProjectScreenshot = {
@@ -20,6 +20,48 @@ export default function ProjectScreenshots({
   compact = false,
 }: ProjectScreenshotsProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [hasOverflow, setHasOverflow] = useState(false);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  const updateScrollState = useCallback(() => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+
+    const overflow = gallery.scrollWidth > gallery.clientWidth + 1;
+    setHasOverflow(overflow);
+    setCanScrollLeft(gallery.scrollLeft > 1);
+    setCanScrollRight(
+      overflow && gallery.scrollLeft + gallery.clientWidth < gallery.scrollWidth - 1,
+    );
+  }, []);
+
+  const scrollGallery = (direction: "previous" | "next") => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+
+    gallery.scrollBy({
+      left: direction === "previous" ? -gallery.clientWidth * 0.75 : gallery.clientWidth * 0.75,
+      behavior: "smooth",
+    });
+  };
+
+  useEffect(() => {
+    const gallery = galleryRef.current;
+    if (!gallery) return;
+
+    updateScrollState();
+    gallery.addEventListener("scroll", updateScrollState, { passive: true });
+
+    const resizeObserver = new ResizeObserver(updateScrollState);
+    resizeObserver.observe(gallery);
+
+    return () => {
+      gallery.removeEventListener("scroll", updateScrollState);
+      resizeObserver.disconnect();
+    };
+  }, [screenshots.length, updateScrollState]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -54,8 +96,37 @@ export default function ProjectScreenshots({
 
   return (
     <div className={`min-w-0 ${compact ? "mb-6" : "mt-10"}`}>
-      <p className="text-sm font-medium mb-4">{title}</p>
-      <div className="grid grid-cols-2 gap-3 pb-3 sm:flex sm:gap-4 sm:overflow-x-auto snap-x snap-mandatory">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <p className="text-sm font-medium">{title}</p>
+        {hasOverflow && (
+          <div className="flex shrink-0 items-center gap-1" aria-label={`${title} controls`}>
+            <button
+              type="button"
+              onClick={() => scrollGallery("previous")}
+              disabled={!canScrollLeft}
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary disabled:cursor-default disabled:opacity-30"
+              aria-label={`Show previous ${title.toLowerCase()}`}
+              title="Previous"
+            >
+              <ChevronLeft size={15} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollGallery("next")}
+              disabled={!canScrollRight}
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary disabled:cursor-default disabled:opacity-30"
+              aria-label={`Show more ${title.toLowerCase()}`}
+              title="Next"
+            >
+              <ChevronRight size={15} />
+            </button>
+          </div>
+        )}
+      </div>
+      <div
+        ref={galleryRef}
+        className="screenshot-strip flex gap-3 overflow-x-auto pb-2 sm:gap-4 snap-x snap-mandatory"
+      >
         {screenshots.map((screenshot, index) => {
           const isMobile = screenshot.device !== "desktop";
 
@@ -66,8 +137,8 @@ export default function ProjectScreenshots({
               onClick={() => setActiveIndex(index)}
               className={`group relative shrink-0 overflow-hidden border bg-muted snap-start ${
                 isMobile
-                  ? `${compact ? "w-full sm:w-32" : "w-full sm:w-40"} rounded-[1.35rem] p-1.5`
-                  : `${compact ? "w-full sm:w-64" : "w-full sm:w-72"} rounded-lg p-1`
+                  ? `${compact ? "w-28 sm:w-32" : "w-32 sm:w-40"} rounded-[1.35rem] p-1.5`
+                  : `${compact ? "w-56 sm:w-64" : "w-64 sm:w-72"} rounded-lg p-1`
               }`}
               aria-label={`View ${screenshot.alt}`}
             >
