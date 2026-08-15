@@ -155,15 +155,15 @@ export default function Projects() {
           </div>
 
           <div className="rounded-xl border border-border/80 bg-card p-6 md:p-8">
-            <div className="flex items-start gap-3 mb-5">
-              <Archive size={18} className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <div>
-                <h3 className="text-lg mb-1">Other Fashol systems I worked on</h3>
-                <p className="text-sm text-muted-foreground">
-                  These products are currently unavailable, so they are kept as
-                  a record of my experience rather than presented as live demos.
-                </p>
-              </div>
+            <div className="mb-4">
+              <h3 className="mb-1 flex items-center gap-2 text-lg">
+                <Archive size={16} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+                Other Fashol systems I worked on
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                These products are currently unavailable, so they are kept as
+                a record of my experience rather than presented as live demos.
+              </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {archivedFasholWork.map((project) => (

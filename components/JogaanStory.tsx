@@ -1,7 +1,6 @@
 import {
   Bell,
   Check,
-  Heart,
   MapPin,
   PauseCircle,
   Printer,
@@ -58,8 +57,8 @@ export default function JogaanStory() {
 
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             <div className="rounded-xl border border-border/80 bg-card p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <Smartphone size={20} />
+              <div className="flex items-center gap-2 mb-3">
+                <Smartphone size={18} className="shrink-0" aria-hidden="true" />
                 <h3 className="text-xl">Jogaan</h3>
               </div>
               <p className="text-muted-foreground leading-relaxed">
@@ -70,8 +69,8 @@ export default function JogaanStory() {
             </div>
 
             <div className="rounded-xl border border-border/80 bg-card p-6">
-              <div className="flex items-center gap-3 mb-4">
-                <Store size={20} />
+              <div className="flex items-center gap-2 mb-3">
+                <Store size={18} className="shrink-0" aria-hidden="true" />
                 <h3 className="text-xl">Banijjo MVP</h3>
               </div>
               <p className="text-muted-foreground leading-relaxed mb-4">
@@ -92,10 +91,8 @@ export default function JogaanStory() {
               <h3 className="text-xl mb-5">What changed for farmers</h3>
               <ul className="space-y-4">
                 {farmerBenefits.map((benefit) => (
-                  <li key={benefit} className="flex items-start gap-3 text-muted-foreground leading-relaxed">
-                    <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={14} />
-                    </span>
+                  <li key={benefit} className="flex items-start gap-2 text-muted-foreground leading-relaxed">
+                    <Check size={15} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
                     {benefit}
                   </li>
                 ))}
@@ -103,7 +100,6 @@ export default function JogaanStory() {
             </div>
 
             <blockquote className="rounded-xl bg-muted p-6 md:p-8">
-              <Heart size={18} className="mb-3" aria-hidden="true" />
               <p className="text-xl leading-relaxed mb-4">
                 I cannot forget the farmers who cried with happiness when they
                 could finally see that their produce had been received and sold.
@@ -115,20 +111,18 @@ export default function JogaanStory() {
           </div>
 
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-5 md:p-6 mb-10">
-            <div className="flex items-start gap-3">
-              <PauseCircle size={20} className="text-amber-800 shrink-0 mt-0.5" />
-              <div>
-                <h3 className="font-medium text-amber-950 mb-2">Current status</h3>
-                <p className="text-sm text-amber-900 leading-relaxed">
-                  Jogaan was free to use. The difficult operational work was
-                  keeping up to 40 daily SKU prices current across 13 wholesale
-                  markets, including Dhaka, Chattogram, Barishal, and Rajshahi.
-                  The product is currently unavailable while management
-                  reconsiders its future, but I still believe this connected
-                  model can help digitise Bangladesh&apos;s agricultural trade.
-                </p>
-              </div>
-            </div>
+            <h3 className="mb-2 flex items-center gap-2 font-medium text-amber-950">
+              <PauseCircle size={16} className="shrink-0 text-amber-800" aria-hidden="true" />
+              Current status
+            </h3>
+            <p className="text-sm text-amber-900 leading-relaxed">
+              Jogaan was free to use. The difficult operational work was
+              keeping up to 40 daily SKU prices current across 13 wholesale
+              markets, including Dhaka, Chattogram, Barishal, and Rajshahi.
+              The product is currently unavailable while management
+              reconsiders its future, but I still believe this connected
+              model can help digitise Bangladesh&apos;s agricultural trade.
+            </p>
           </div>
 
         </div>
