@@ -3,13 +3,14 @@ import { Building, Calendar, Repeat2, TrendingUp } from "lucide-react";
 
 export default function Experience() {
   const achievements = [
-    "Adapted from UI designer to UX engineer, mobile app developer, and AI-assisted product builder as the business needed",
-    "Turned ideas into working releases through a continuous cycle of ideation, design, development, release, and feedback",
-    "Worked directly with farmers, beparis, shop owners, and B2B customers to turn field feedback into product decisions",
-    "Solely designed the UI/UX of an app for non-tech-savvy users, contributing to BDT 1.5 crore in sales within 3 months",
-    "Helped take Hyperfarm from product idea to a published mobile app on both Google Play and the Apple App Store",
-    "Helped secure USD 1.1M investment by designing impactful user-first products and working closely with the founders",
-    "Used prompt engineering and AI-assisted workflows to rapidly prototype and revamp the Fashol website in 6 days",
+    "Played a key role in helping Fashol raise US$1.1 million from international investors, working closely with the founders on product design and development",
+    "Designed Fashol’s in-house ERP for supply chain operations, including product management, order tracking, delivery details, and support workflows",
+    "Coordinated with external ERP teams at Pandamart, Chaldal, Daily Shopping, and other major grocery retailers in Bangladesh",
+    "Designed the UI/UX for an app used by people with limited digital experience, contributing to BDT 1.5 crore in sales within three months",
+    "Designed and helped deliver Jogaan and Banijjo, which reached 35,000+ phone-verified installs",
+    "Contributed to Fashol Shelf’s work supporting women, and to Jogaan’s workflows that helped women send produce to market with less hassle",
+    "Helped take Hyperfarm from an early product idea to release on Google Play and the Apple App Store",
+    "Worked directly with farmers, traders, shop owners, and B2B customers to improve products based on field feedback",
   ];
 
   return (
@@ -17,10 +18,10 @@ export default function Experience() {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <div className="max-w-2xl mb-8">
-            <h2 className="text-3xl md:text-4xl font-semibold mb-5">How my role evolved</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold mb-5">Experience at Fashol</h2>
             <p className="text-muted-foreground leading-relaxed">
-              I moved wherever the product needed me, from visual design to
-              research, UX engineering, mobile development, and release.
+              My work spans product design, supply chain operations, and mobile
+              app delivery.
             </p>
           </div>
           
@@ -42,11 +43,9 @@ export default function Experience() {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                I grew with the problems at Fashol, moving across design,
-                research, engineering, mobile development, and product delivery.
-                My responsibility extended beyond screens: understand the field,
-                build the right solution quickly, release it, and learn directly
-                from the people using it.
+                I joined as a UI/UX designer and took on UX engineering and mobile
+                development as the team grew. I worked with founders, operators,
+                and retail partners to turn business needs into working products.
               </p>
 
               <div className="mb-6 rounded-lg border bg-muted/40 p-4">
@@ -84,9 +83,9 @@ export default function Experience() {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground leading-relaxed">
-                Started my career as a freelance mobile application developer, working across 
-                various platforms and building applications for diverse clients. This experience 
-                laid the foundation for my transition into UI/UX design and product development.
+                Built mobile apps for freelance clients before joining Fashol.
+                That hands-on development experience still shapes how I design
+                interfaces and work with engineers.
               </p>
             </CardContent>
           </Card>

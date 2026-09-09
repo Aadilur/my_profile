@@ -6,6 +6,9 @@ import ReadingGuide from "../components/ReadingGuide";
 import About from "../components/About";
 import Experience from "../components/Experience";
 import JogaanStory from "../components/JogaanStory";
+import DigitalGuardian from "../components/DigitalGuardian";
+import WomenAndMarketAccess from "../components/WomenAndMarketAccess";
+import FasholERP from "../components/FasholERP";
 import Projects from "../components/Projects";
 import HighlightedApps from "../components/HighlightedApps";
 import Education from "../components/Education";
@@ -24,16 +27,21 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <Header />
+      <main id="main-content">
       <Hero />
       <ReadingGuide />
+      <FasholERP />
+      <JogaanStory />
+      <WomenAndMarketAccess />
+      <DigitalGuardian />
       <Projects />
       <HighlightedApps />
-      <JogaanStory />
       <About />
       <Experience />
       <Education />
       <References />
       <Contact />
+      </main>
     </div>
   );
 }

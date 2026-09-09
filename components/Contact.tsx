@@ -13,10 +13,12 @@ export default function Contact() {
           <div className="rounded-xl bg-primary text-primary-foreground px-6 py-10 md:px-12 md:py-14">
             <div className="grid lg:grid-cols-[1fr_auto] gap-8 lg:items-end">
               <div className="max-w-2xl">
-                <h2 className="text-3xl md:text-4xl font-semibold mb-5">Let&apos;s build something useful</h2>
-                <p className="text-primary-foreground/70 leading-relaxed">
+                <h2 className="text-3xl md:text-4xl font-semibold mb-5">Have a role or a project in mind?</h2>
+                <p className="text-primary-foreground/90 leading-relaxed">
                   I&apos;m open to product, UX engineering, and mobile opportunities where
                   understanding users and shipping practical solutions both matter.
+                  I’d also like to meet people who want to support Digital Guardian,
+                  my planned personal safety initiative.
                 </p>
               </div>
 
@@ -48,7 +50,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-3 gap-4 mt-10 border-t border-primary-foreground/15 pt-6 text-sm text-primary-foreground/70">
+            <div className="grid sm:grid-cols-3 gap-4 mt-10 border-t border-primary-foreground/15 pt-6 text-sm text-primary-foreground/90">
               <a
                 href={`mailto:${email}`}
                 onClick={() => logContactClick("email")}

@@ -28,25 +28,27 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <h3 className="text-2xl font-semibold mb-5">Adapt quickly. Build what matters.</h3>
+              <h3 className="text-2xl font-semibold mb-5">Designing around the way people work.</h3>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Over 3+ years at Fashol, my work evolved from UI design into UX
-                engineering, mobile app development, product thinking, and
-                AI assisted delivery. I use prompt engineering to explore and
-                prototype faster, then apply product judgment to turn an idea
-                into something people can actually use.
+                I joined Fashol as a UI/UX designer and grew into a UX
+                engineering role. I designed internal tools for the supply chain,
+                worked on mobile apps, and helped take products from early
+                ideas to release.
               </p>
 
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                My process stays close to the user: ideate, design, develop,
-                release, listen, and return to the idea with better evidence. I
-                have worked directly with farmers, beparis, shop owners, and B2B
-                customers. I watch how they work, listen to their feedback, and
-                translate it into simpler product decisions.
+                I work directly with farmers, traders, shop owners, and B2B
+                customers. I watch how they do their work, ask where they get
+                stuck, and use that feedback to improve the product. I also use
+                AI tools to explore ideas and build prototypes faster.
               </p>
 
               <p className="text-muted-foreground leading-relaxed">
-                My ultimate goal is to build SOSSS (School of Science Sports and
+                I’m particularly interested in women’s empowerment: making it
+                easier to earn, take part in the market, and ask for help.
+                My next focus is Digital Guardian, a personal safety app I want
+                to build with the people it is meant to help. Longer term, I
+                hope to build SOSSS (School of Science Sports and
                 Safety). I want it to become a technology focused university
                 that changes how education is delivered.
               </p>
@@ -67,42 +69,14 @@ export default function About() {
                     How I work
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Ideate, design, develop, release, gather feedback, and repeat.
+                    Understand the problem, design the flow, build it, and improve it with feedback.
                   </p>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="mt-14 grid gap-8 border-t border-border pt-10 md:grid-cols-[1.25fr_0.75fr] md:items-start">
-            <div>
-              <h3 className="text-2xl font-semibold mb-4">A small experiment in selling an idea</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                After losing BDT 5,000 while learning to trade, I turned my
-                mistakes into something useful. I wrote <cite>Psychology of a
-                Trader</cite>, created the offer, and tested whether I could find
-                an audience willing to pay for it. I paused the campaign when
-                replying to every customer became difficult to sustain. The
-                experiment proved that I could validate demand, communicate
-                value, and recognize where an operation needed to scale.
-              </p>
-            </div>
 
-            <dl className="grid border-y border-border sm:grid-cols-3 md:grid-cols-1 md:border-y-0">
-              <div className="py-4 md:border-t md:pt-4">
-                <dt className="text-sm text-muted-foreground">Copies sold</dt>
-                <dd className="mt-1 text-xl font-semibold">81</dd>
-              </div>
-              <div className="border-t border-border py-4 sm:border-l sm:border-t-0 sm:pl-4 md:border-l-0 md:border-t md:pl-0">
-                <dt className="text-sm text-muted-foreground">Revenue</dt>
-                <dd className="mt-1 text-xl font-semibold">BDT 14,000+</dd>
-              </div>
-              <div className="border-t border-border py-4 sm:border-l sm:border-t-0 sm:pl-4 md:border-l-0 md:border-t md:pl-0">
-                <dt className="text-sm text-muted-foreground">Ad spend</dt>
-                <dd className="mt-1 text-xl font-semibold">About BDT 4,000</dd>
-              </div>
-            </dl>
-          </div>
         </div>
       </div>
     </section>

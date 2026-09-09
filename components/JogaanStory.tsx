@@ -30,12 +30,12 @@ export default function JogaanStory() {
         <div className="max-w-5xl mx-auto">
           <div className="max-w-3xl mb-8">
             <h2 className="text-3xl md:text-4xl font-semibold mb-6">
-              Jogaan and Banijjo, one connected product for farmers and aarots
+              From the farmer to the wholesale market
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Jogaan and Banijjo were two parts of the same workflow. Jogaan
-              helped farmers and beparis understand market prices and follow
-              their produce. Banijjo helped the aarot receive, weigh, sell, and
+              helped farmers and traders understand market prices and follow
+              their produce. Banijjo helped the aarot (wholesale market agent) receive, weigh, sell, and
               report that produce back to the farmer.
             </p>
           </div>
@@ -88,7 +88,7 @@ export default function JogaanStory() {
 
           <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 mb-12">
             <div>
-              <h3 className="text-xl mb-5">What changed for farmers</h3>
+              <h3 className="text-xl mb-5">What changed for farmers and sellers</h3>
               <ul className="space-y-4">
                 {farmerBenefits.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2 text-muted-foreground leading-relaxed">
@@ -97,6 +97,7 @@ export default function JogaanStory() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 text-muted-foreground leading-relaxed">This included women sending produce through Jogaan. Helping make that process easier is one reason this work has stayed with me.</p>
             </div>
 
             <blockquote className="rounded-xl bg-muted p-6 md:p-8">

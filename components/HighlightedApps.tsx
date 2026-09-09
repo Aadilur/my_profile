@@ -57,7 +57,7 @@ const highlightedApps: HighlightedApp[] = [
       { src: "/screenshots/hyper farm 2.webp", alt: "Hyperfarm product listing", device: "mobile" },
       { src: "/screenshots/hyper farm 4.webp", alt: "Hyperfarm product catalog", device: "mobile" },
       { src: "/screenshots/hyper farm 6.webp", alt: "Hyperfarm order history", device: "mobile" },
-      { src: "/screenshots/redacted/hyper-farm-7.webp", alt: "Hyperfarm account with phone number blurred", device: "mobile" },
+      { src: "/screenshots/redacted/hyper-farm-7.webp", alt: "Hyperfarm account screen with a demo identity and hidden phone number", device: "mobile" },
       { src: "/screenshots/hyper farm 9.webp", alt: "Hyperfarm checkout and payment", device: "mobile" },
     ],
   },
@@ -71,10 +71,10 @@ export default function HighlightedApps() {
           <div className="max-w-3xl mb-8">
             <h2 className="text-3xl md:text-4xl font-semibold mb-5">Three apps, three different user needs</h2>
             <p className="text-muted-foreground leading-relaxed">
-              A public screenshot selection from Jogaan, Banijjo, and Hyperfarm. I worked across product thinking, UX, UI, mobile development, release, and feedback. My role was never limited to one narrow area.
+              Screens from Jogaan, Banijjo, and Hyperfarm. My work included interface design, mobile development, release, and improvements based on user feedback.
             </p>
             <p className="text-xs text-muted-foreground mt-4">
-              Phone numbers are blurred in screenshots that contain operational contact details.
+              Contact details are hidden where needed. The Hyperfarm account screen uses a demo name and avatar.
             </p>
           </div>
 

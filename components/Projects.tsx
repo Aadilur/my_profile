@@ -84,7 +84,6 @@ const liveProjects: LiveProject[] = [
 
 const archivedFasholWork = [
   "Hyperfarm Global",
-  "Fashol ERP",
   "Fashol B2A Admin",
   "Fashol Retail",
   "Fashol Shelf",

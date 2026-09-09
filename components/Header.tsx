@@ -20,10 +20,10 @@ export default function Header() {
         
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-6 text-sm text-muted-foreground">
-          <a href="#projects" className="hover:text-primary/60 transition-colors">Work</a>
+          <a href="#fashol-erp" className="hover:text-primary transition-colors">Selected work</a>
           <a href="#jogaan" className="hover:text-primary/60 transition-colors">Jogaan Case Study</a>
           <a href="#experience" className="hover:text-primary transition-colors">Experience</a>
-          <a href="#references" className="hover:text-primary/60 transition-colors">References</a>
+          <a href="#digital-guardian" className="text-primary font-medium hover:text-primary/70 transition-colors">What’s next</a>
         </nav>
         
         {/* Desktop CV Buttons */}
@@ -48,6 +48,9 @@ export default function Header() {
             variant="outline"
             size="icon"
             onClick={toggleMenu}
+            aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
             className="relative z-50"
           >
             {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -63,13 +66,13 @@ export default function Header() {
               />
               
               {/* Dropdown Content */}
-              <div className="absolute top-12 right-0 w-56 bg-card/95 backdrop-blur-md border border-border rounded-lg shadow-xl z-50 animate-in slide-in-from-top-2 duration-200">
+              <div id="mobile-navigation" className="absolute top-12 right-0 w-56 bg-card/95 backdrop-blur-md border border-border rounded-lg shadow-xl z-50 animate-in slide-in-from-top-2 duration-200">
                 <div className="p-3 space-y-2">
                   <div className="grid gap-1 border-b border-border/50 pb-2">
-                    <a href="#projects" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">Work</a>
+                    <a href="#fashol-erp" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">Selected work</a>
                     <a href="#jogaan" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">Jogaan Case Study</a>
                     <a href="#experience" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">Experience</a>
-                    <a href="#references" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md hover:bg-muted">References</a>
+                    <a href="#digital-guardian" onClick={() => setIsMenuOpen(false)} className="px-3 py-2 text-sm rounded-md text-primary hover:bg-muted">What’s next: Digital Guardian</a>
                   </div>
                   <div className="px-3 py-2 text-sm text-muted-foreground border-b border-border/50">
                     CV Options
