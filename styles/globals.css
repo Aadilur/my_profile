@@ -4,54 +4,34 @@
 
 @layer base {
   :root {
-    --background: 210 33% 98%;
-    --foreground: 222 47% 11%;
+    --background: 0 0% 100%;
+    --foreground: 221 39% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 221 39% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 221 39% 11%;
     --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 214 95% 93%;
-    --accent-foreground: 221 83% 32%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 221 39% 11%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 221 39% 11%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
     --ring: 221 83% 53%;
-    --radius: 0.75rem;
+    --radius: 0.5rem;
   }
 
-  .dark {
-    --background: 222 47% 11%;
-    --foreground: 0 0% 98%;
-    --card: 222 42% 14%;
-    --card-foreground: 0 0% 98%;
-    --popover: 222 42% 14%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 214 95% 68%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 217 33% 18%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 217 33% 18%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 217 33% 22%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 40.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 217 33% 24%;
-    --input: 217 33% 24%;
-    --ring: 214 95% 68%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   html,
@@ -60,29 +40,22 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    overflow-x: hidden;
-    overflow-x: clip;
-  }
-
-  :where(.flex, .grid) > * {
-    min-width: 0;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Inter", "Avenir Next", "Segoe UI", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
-    overflow-wrap: anywhere;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 650;
-    line-height: 1.12;
+    line-height: 1.2;
   }
 
   p {
@@ -94,52 +67,37 @@
   }
 
   ::selection {
-    @apply bg-primary text-primary-foreground;
+    background-color: #dbeafe;
+    color: #111827;
   }
-}
-
-.hero-surface {
-  background:
-    radial-gradient(ellipse at 0% 0%, hsl(var(--accent) / 0.55), transparent 65%),
-    hsl(var(--background));
-}
-
-.screenshot-strip {
-  scrollbar-width: none;
-}
-
-.screenshot-strip::-webkit-scrollbar {
-  display: none;
-}
-
-.section-rule {
-  position: relative;
-  background: hsl(var(--background));
-}
-
-.section-rule::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(calc(100% - 2rem), 72rem);
-  height: 1px;
-  transform: translateX(-50%);
-  background: hsl(var(--border));
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
 }
 
 /* Improve focus visibility */
 :focus-visible {
-  outline: 2px solid hsl(var(--ring));
+  outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
 }

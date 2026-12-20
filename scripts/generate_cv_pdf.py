@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Generate the public, ATS-friendly PDF version of Md. Adilur Rashid's CV."""
+"""Generate the minimal single-page A4 ATS-friendly PDF CV for Md. Adilur Rashid."""
 
 from pathlib import Path
+from shutil import copyfile
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
-from reportlab.graphics.barcode.qr import QrCodeWidget
-from reportlab.graphics.shapes import Drawing
+from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.platypus import (
+    BaseDocTemplate,
+    Frame,
     Image,
     KeepTogether,
-    PageBreak,
+    PageTemplate,
     Paragraph,
-    SimpleDocTemplate,
     Spacer,
     Table,
     TableStyle,
@@ -24,273 +25,486 @@ from reportlab.platypus import (
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output" / "pdf" / "MD_Adilur_Rashid_CV.pdf"
+PUBLIC_OUTPUT = ROOT / "public" / OUTPUT.name
 PROFILE_IMAGE = ROOT / "private-screenshots" / "original-public" / "adil_rounded_border.png"
+
 PORTFOLIO_URL = "https://adils-portfolio.web.app/"
+EMAIL = "adolrashid73@gmail.com"
+PHONE = "+880 1874 427853"
+LINKEDIN_URL = "https://www.linkedin.com/in/md-adilur-rashid-418a96171/"
+GITHUB_URL = "https://github.com/Aadilur"
 
-NAVY = colors.HexColor("#101828")
-BLUE = colors.HexColor("#2563EB")
-TEXT = colors.HexColor("#344054")
-MUTED = colors.HexColor("#667085")
-LINE = colors.HexColor("#D0D5DD")
-PALE_BLUE = colors.HexColor("#EFF6FF")
-PALE_GRAY = colors.HexColor("#F8FAFC")
-WHITE = colors.white
+PAGE_WIDTH, PAGE_HEIGHT = A4
+MARGIN_X = 18 * mm
+MARGIN_TOP = 14 * mm
+MARGIN_BOTTOM = 16 * mm
+CONTENT_WIDTH = PAGE_WIDTH - (2 * MARGIN_X)
+
+INK = colors.HexColor("#111827")
+BODY = colors.HexColor("#374151")
+MUTED = colors.HexColor("#6B7280")
+RULE = colors.HexColor("#D1D5DB")
+RULE_LIGHT = colors.HexColor("#E5E7EB")
+LINK_BLUE = colors.HexColor("#2563EB")
 
 
-def styles():
+def make_styles():
     base = getSampleStyleSheet()
     return {
         "name": ParagraphStyle(
-            "Name", parent=base["Normal"], fontName="Helvetica-Bold",
-            fontSize=23, leading=25, textColor=NAVY, spaceAfter=3,
+            "Name",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=21,
+            leading=23.5,
+            textColor=INK,
+            spaceAfter=2,
         ),
         "role": ParagraphStyle(
-            "Role", parent=base["Normal"], fontName="Helvetica-Bold",
-            fontSize=10.5, leading=13, textColor=BLUE, spaceAfter=7,
+            "Role",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=9.8,
+            leading=12.5,
+            textColor=MUTED,
+            spaceAfter=6,
         ),
         "contact": ParagraphStyle(
-            "Contact", parent=base["Normal"], fontName="Helvetica",
-            fontSize=7.8, leading=12, textColor=TEXT,
+            "Contact",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=8.2,
+            leading=12,
+            textColor=BODY,
         ),
         "section": ParagraphStyle(
-            "Section", parent=base["Normal"], fontName="Helvetica-Bold",
-            fontSize=10, leading=12, textColor=BLUE, spaceBefore=3, spaceAfter=6,
+            "Section",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=8.0,
+            leading=10,
+            textColor=INK,
         ),
         "body": ParagraphStyle(
-            "Body", parent=base["Normal"], fontName="Helvetica",
-            fontSize=9.5, leading=13.5, textColor=TEXT, alignment=TA_LEFT,
+            "Body",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=9.0,
+            leading=13,
+            textColor=BODY,
+            alignment=TA_LEFT,
         ),
-        "body_small": ParagraphStyle(
-            "BodySmall", parent=base["Normal"], fontName="Helvetica",
-            fontSize=7.8, leading=10.8, textColor=TEXT,
+        "item_title": ParagraphStyle(
+            "ItemTitle",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=9.2,
+            leading=12,
+            textColor=INK,
+            spaceAfter=1.6,
         ),
-        "job": ParagraphStyle(
-            "Job", parent=base["Normal"], fontName="Helvetica-Bold",
-            fontSize=9.5, leading=12, textColor=NAVY,
+        "item_desc": ParagraphStyle(
+            "ItemDesc",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=8.85,
+            leading=12.5,
+            textColor=BODY,
         ),
         "meta": ParagraphStyle(
-            "Meta", parent=base["Normal"], fontName="Helvetica",
-            fontSize=7.8, leading=10.5, textColor=MUTED,
+            "Meta",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=8.0,
+            leading=11,
+            textColor=MUTED,
+            spaceAfter=2,
+        ),
+        "note": ParagraphStyle(
+            "Note",
+            parent=base["Normal"],
+            fontName="Helvetica-Oblique",
+            fontSize=7.8,
+            leading=10.5,
+            textColor=MUTED,
+            spaceAfter=4,
         ),
         "bullet": ParagraphStyle(
-            "Bullet", parent=base["Normal"], fontName="Helvetica",
-            fontSize=9.3, leading=13, textColor=TEXT,
-            leftIndent=10, firstLineIndent=-7, spaceAfter=2.8,
+            "Bullet",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=8.85,
+            leading=12.5,
+            textColor=BODY,
+            leftIndent=10,
+            firstLineIndent=-7,
+            spaceAfter=3,
         ),
-        "metric": ParagraphStyle(
-            "Metric", parent=base["Normal"], fontName="Helvetica-Bold",
-            fontSize=13, leading=15, textColor=NAVY,
+        "skill_label": ParagraphStyle(
+            "SkillLabel",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=8.85,
+            leading=12.5,
+            textColor=INK,
         ),
-        "metric_label": ParagraphStyle(
-            "MetricLabel", parent=base["Normal"], fontName="Helvetica",
-            fontSize=7.1, leading=9.2, textColor=MUTED,
+        "skill_value": ParagraphStyle(
+            "SkillValue",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=8.85,
+            leading=12.5,
+            textColor=BODY,
         ),
-        "product": ParagraphStyle(
-            "Product", parent=base["Normal"], fontName="Helvetica-Bold",
-            fontSize=8.8, leading=11, textColor=NAVY,
+        "edu_item": ParagraphStyle(
+            "EduItem",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=8.85,
+            leading=12.6,
+            textColor=BODY,
+            spaceAfter=3.8,
         ),
-        "reference": ParagraphStyle(
-            "Reference", parent=base["Normal"], fontName="Helvetica",
-            fontSize=7.7, leading=10.5, textColor=TEXT,
+        "ref_name": ParagraphStyle(
+            "RefName",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=8.6,
+            leading=11.2,
+            textColor=INK,
+            spaceAfter=1,
         ),
-        "portfolio_title": ParagraphStyle(
-            "PortfolioTitle", parent=base["Normal"], fontName="Helvetica-Bold",
-            fontSize=10.5, leading=14, textColor=WHITE,
+        "ref_role": ParagraphStyle(
+            "RefRole",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=7.6,
+            leading=10.5,
+            textColor=MUTED,
+            spaceAfter=1.8,
         ),
-        "portfolio_detail": ParagraphStyle(
-            "PortfolioDetail", parent=base["Normal"], fontName="Helvetica",
-            fontSize=8.2, leading=12, textColor=colors.HexColor("#DBEAFE"),
+        "ref_links": ParagraphStyle(
+            "RefLinks",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=7.8,
+            leading=10.5,
+            textColor=BODY,
         ),
     }
 
 
-S = styles()
+S = make_styles()
 
 
-def link(url: str, label: str) -> str:
-    return f'<link href="{url}" color="#2563EB">{label}</link>'
+def link(url: str, label: str, color: str = "#2563EB") -> str:
+    return f'<link href="{url}" color="{color}">{label}</link>'
 
 
-def section(title: str):
-    return KeepTogether([
-        Spacer(1, 3),
-        Paragraph(title.upper(), S["section"]),
-        Table([[""]], colWidths=[168 * mm], rowHeights=[0.5], hAlign="LEFT", style=TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), BLUE),
+def sep() -> str:
+    return '<font name="Helvetica" color="#9CA3AF"> | </font>'
+
+
+def section_heading(title: str, top_space: float = 14):
+    rule_table = Table(
+        [[Paragraph(title.upper(), S["section"])]],
+        colWidths=[CONTENT_WIDTH],
+        hAlign="LEFT",
+        style=TableStyle([
             ("LEFTPADDING", (0, 0), (-1, -1), 0),
             ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ])),
-        Spacer(1, 6),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+            ("LINEBELOW", (0, 0), (-1, -1), 0.6, RULE),
+        ]),
+    )
+    return KeepTogether([
+        Spacer(1, top_space),
+        rule_table,
+        Spacer(1, 6.5),
     ])
 
 
 def bullet(text: str):
-    return Paragraph(f"- {text}", S["bullet"])
-
-
-def metric(value: str, label_text: str):
-    return [Paragraph(value, S["metric"]), Paragraph(label_text, S["metric_label"])]
-
-
-def metric_table():
-    data = [
-        [metric("US$1.1 million", "international funding raise I helped secure at Fashol"),
-         metric("In-house ERP", "supply chain system designed for Fashol")],
-        [metric("35,000+", "phone-verified Jogaan and Banijjo installs"),
-         metric("Android + iOS", "Hyperfarm shipped to both major app stores")],
-    ]
-    table = Table(data, colWidths=[84 * mm, 84 * mm], hAlign="LEFT")
-    table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), PALE_GRAY),
-        ("BOX", (0, 0), (-1, -1), 0.5, LINE),
-        ("INNERGRID", (0, 0), (-1, -1), 0.5, LINE),
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 9),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 9),
-        ("TOPPADDING", (0, 0), (-1, -1), 7),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
-    ]))
-    return table
+    return Paragraph(f"&bull;  {text}", S["bullet"])
 
 
 def header():
-    details = "<br/>".join([
-        f'{link("mailto:adolrashid73@gmail.com", "adolrashid73@gmail.com")}  |  +880 1874 427853',
-        f'{link("https://www.linkedin.com/in/md-adilur-rashid-418a96171/", "linkedin.com/in/md-adilur-rashid")}  |  {link("https://github.com/Aadilur", "github.com/Aadilur")}',
-        "Dhamrai, Dhaka, Bangladesh",
-    ])
+    line1 = (
+        f'{link(f"mailto:{EMAIL}", EMAIL)}'
+        f"{sep()}{PHONE}"
+        f"{sep()}Dhamrai, Dhaka, Bangladesh"
+    )
+    line2 = (
+        f'{link(PORTFOLIO_URL, "adils-portfolio.web.app")}'
+        f'{sep()}{link(LINKEDIN_URL, "linkedin.com/in/md-adilur-rashid")}'
+        f'{sep()}{link(GITHUB_URL, "github.com/Aadilur")}'
+    )
     left = [
         Paragraph("Md. Adilur Rashid", S["name"]),
-        Paragraph("USER EXPERIENCE ENGINEER & PRODUCT BUILDER", S["role"]),
-        Paragraph(details, S["contact"]),
+        Paragraph("UX Engineer &amp; Product Builder", S["role"]),
+        Paragraph(f"{line1}<br/>{line2}", S["contact"]),
     ]
-    photo = Image(str(PROFILE_IMAGE), width=27 * mm, height=27 * mm)
-    table = Table([[left, photo]], colWidths=[145 * mm, 28 * mm], hAlign="LEFT")
-    table.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("TOPPADDING", (0, 0), (-1, -1), 0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-    ]))
+
+    photo_size = 21.5 * mm
+    photo_col = 24 * mm
+    text_col = CONTENT_WIDTH - photo_col
+    photo = Image(str(PROFILE_IMAGE), width=photo_size, height=photo_size)
+
+    table = Table(
+        [[left, photo]],
+        colWidths=[text_col, photo_col],
+        hAlign="LEFT",
+        style=TableStyle([
+            ("VALIGN", (0, 0), (0, 0), "TOP"),
+            ("VALIGN", (1, 0), (1, 0), "MIDDLE"),
+            ("ALIGN", (1, 0), (1, 0), "RIGHT"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
+            ("LINEBELOW", (0, 0), (-1, -1), 0.75, RULE),
+        ]),
+    )
     return table
 
 
-def portfolio_invitation():
-    qr = QrCodeWidget(PORTFOLIO_URL, barLevel="M")
-    x0, y0, x1, y1 = qr.getBounds()
-    qr_size = 22 * mm
-    drawing = Drawing(qr_size, qr_size, transform=[qr_size / (x1 - x0), 0, 0, qr_size / (y1 - y0), 0, 0])
-    drawing.add(qr)
-    label = [
-        Paragraph(f'<link href="{PORTFOLIO_URL}" color="#FFFFFF">See the work behind this CV</link>', S["portfolio_title"]),
-        Spacer(1, 3),
-        Paragraph("ERP screens, mobile products, and the thinking behind the work.", S["portfolio_detail"]),
-        Spacer(1, 3),
-        Paragraph(f'<link href="{PORTFOLIO_URL}" color="#FFFFFF"><b>adils-portfolio.web.app</b></link>  |  Click or scan', S["portfolio_detail"]),
+def project_item(name: str, url: str, display_domain: str, description: str, bottom_space: float = 5.6):
+    domain_link = f'<font name="Helvetica">{link(url, display_domain)}</font>'
+    title_html = f'{name}{sep()}{domain_link}'
+    return KeepTogether([
+        Paragraph(title_html, S["item_title"]),
+        Paragraph(description, S["item_desc"]),
+        Spacer(1, bottom_space),
+    ])
+
+
+def skills_table():
+    rows = [
+        [
+            Paragraph("Design:", S["skill_label"]),
+            Paragraph("UI/UX, User Research, Prototyping, Design Systems, ERP Workflows", S["skill_value"]),
+        ],
+        [
+            Paragraph("Engineering:", S["skill_label"]),
+            Paragraph("React, TypeScript, Flutter, Android, Node.js, REST APIs", S["skill_value"]),
+        ],
+        [
+            Paragraph("Tools:", S["skill_label"]),
+            Paragraph("Figma, Firebase, Git, GitHub", S["skill_value"]),
+        ],
+        [
+            Paragraph("AI &amp; Automation:", S["skill_label"]),
+            Paragraph("AI Automation, Agent Skills, Remotion, AI API Integration, Prompt Engineering", S["skill_value"]),
+        ],
     ]
-    qr_cell = Table([[drawing]], colWidths=[qr_size + 4], style=TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), WHITE),
-        ("LEFTPADDING", (0, 0), (-1, -1), 2), ("RIGHTPADDING", (0, 0), (-1, -1), 2),
-        ("TOPPADDING", (0, 0), (-1, -1), 2), ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
-    ]))
-    return Table([[label, qr_cell]], colWidths=[137 * mm, 31 * mm], hAlign="LEFT", style=TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), NAVY),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("LEFTPADDING", (0, 0), (-1, -1), 10), ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-        ("TOPPADDING", (0, 0), (-1, -1), 9), ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
-    ]))
+    return Table(
+        rows,
+        colWidths=[30 * mm, CONTENT_WIDTH - 30 * mm],
+        hAlign="LEFT",
+        style=TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+            ("BOTTOMPADDING", (0, -1), (-1, -1), 0),
+        ]),
+    )
+
+
+def references_row():
+    col_w = CONTENT_WIDTH / 3.0
+    gap = 5 * mm
+
+    def ref_cell(name: str, role: str, links_html: str):
+        return [
+            Paragraph(name, S["ref_name"]),
+            Paragraph(role, S["ref_role"]),
+            Paragraph(links_html, S["ref_links"]),
+        ]
+
+    data = [[
+        ref_cell(
+            "Sakib Hossain",
+            "Founder &amp; CEO,<br/>Fashol",
+            f'{link("mailto:sakib@fashol.com", "sakib@fashol.com")}'
+            f'{sep()}{link("https://www.linkedin.com/in/sakibhossainn/", "LinkedIn")}',
+        ),
+        ref_cell(
+            "Abdullah Arafin",
+            "Assistant Manager, Product &amp; Finance,<br/>Fashol",
+            link("https://www.linkedin.com/in/abdullah-arafin-06360b185/", "LinkedIn"),
+        ),
+        ref_cell(
+            "Nafiz Al Sayem",
+            "Assistant Manager, People &amp; Culture (HR),<br/>Fashol",
+            link("https://www.linkedin.com/in/nafizalsayem/", "LinkedIn"),
+        ),
+    ]]
+
+    return Table(
+        data,
+        colWidths=[col_w, col_w, col_w],
+        hAlign="LEFT",
+        style=TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (0, 0), 0),
+            ("RIGHTPADDING", (0, 0), (0, 0), gap),
+            ("LEFTPADDING", (1, 0), (1, 0), gap * 0.5),
+            ("RIGHTPADDING", (1, 0), (1, 0), gap * 0.5),
+            ("LEFTPADDING", (2, 0), (2, 0), gap),
+            ("RIGHTPADDING", (2, 0), (2, 0), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+        ]),
+    )
 
 
 def on_page(canvas, doc):
     canvas.saveState()
-    width, _ = A4
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.4)
-    canvas.line(doc.leftMargin, 13 * mm, width - doc.rightMargin, 13 * mm)
-    canvas.setFont("Helvetica", 7)
+    canvas.setStrokeColor(RULE_LIGHT)
+    canvas.setLineWidth(0.5)
+    canvas.line(doc.leftMargin, 12.5 * mm, PAGE_WIDTH - doc.rightMargin, 12.5 * mm)
+
+    font_name = "Helvetica"
+    font_size = 7.3
+    canvas.setFont(font_name, font_size)
     canvas.setFillColor(MUTED)
-    canvas.drawString(doc.leftMargin, 8.5 * mm, "Md. Adilur Rashid | adils-portfolio.web.app")
-    canvas.linkURL(PORTFOLIO_URL, (doc.leftMargin, 7 * mm, doc.leftMargin + 77 * mm, 12 * mm), relative=0, thickness=0)
-    canvas.drawRightString(width - doc.rightMargin, 8.5 * mm, f"Page {doc.page}")
+
+    left_prefix = "Md. Adilur Rashid | "
+    left_link_label = "adils-portfolio.web.app"
+    left_y = 8.2 * mm
+    canvas.drawString(doc.leftMargin, left_y, left_prefix)
+    prefix_w = stringWidth(left_prefix, font_name, font_size)
+    link_x = doc.leftMargin + prefix_w
+    link_w = stringWidth(left_link_label, font_name, font_size)
+    canvas.drawString(link_x, left_y, left_link_label)
+    canvas.linkURL(
+        PORTFOLIO_URL,
+        (link_x - 1, left_y - 2, link_x + link_w + 1, left_y + font_size + 1),
+        relative=0,
+        thickness=0,
+    )
+
+    canvas.drawRightString(PAGE_WIDTH - doc.rightMargin, left_y, "Updated 2026")
     canvas.restoreState()
 
 
 def build_story():
-    story = [header(), Spacer(1, 12), portfolio_invitation(), Spacer(1, 9), section("Professional Summary")]
+    story = [header()]
+
+    story.append(section_heading("Summary", top_space=11.5))
     story.append(Paragraph(
-        "UX engineer and product builder with 3+ years at Fashol. Designed the company's in-house "
-        "ERP, worked with major grocery retailers' ERP teams, and helped deliver mobile apps for "
-        "farmers and sellers. My work spans user research, interface design, development, and release. "
-        "I am particularly interested in products that support women's independence and access to work.", S["body"]))
-    story += [Spacer(1, 10), section("Selected Contributions"), metric_table(), Spacer(1, 10), section("Experience")]
-    story += [Paragraph("User Experience Engineer | Fashol Dotcom Limited", S["job"]),
-              Paragraph("July 2023 - Present | Dhaka, Bangladesh | Joined as a UI/UX Designer", S["meta"]), Spacer(1, 8)]
+        "UX engineer and product builder with 3+ years of product, ERP, and mobile app experience. "
+        "Currently maintaining three live hobby projects while previous Fashol products are no longer live.",
+        S["body"],
+    ))
+
+    story.append(section_heading("Live Projects (Hobby)", top_space=12))
+    story.append(project_item(
+        "MMPro",
+        "https://mmpro.my",
+        "mmpro.my",
+        "Personal finance app (Android and web) for tracking expenses, budgets, loans, and investments "
+        "with offline support and real-time sync.",
+    ))
+    story.append(project_item(
+        "Deshi Ghotok",
+        "https://deshighotok.com",
+        "deshighotok.com",
+        "Bilingual matrimony platform (Bangla and English, web and Android) for Bangladeshis at home "
+        "and abroad, with privacy controls and verification.",
+    ))
+    story.append(project_item(
+        "Mini Workers",
+        "https://miniworkers.org",
+        "miniworkers.org",
+        "Map-based local platform in Bangladesh connecting people with nearby skilled workers and job opportunities.",
+        bottom_space=0,
+    ))
+
+    story.append(section_heading("Experience", top_space=12))
+    story.append(Paragraph(
+        f'User Experience Engineer{sep()}<font name="Helvetica" color="#374151">Fashol Dotcom Limited</font>',
+        S["item_title"],
+    ))
+    story.append(Paragraph(
+        "July 2023 - Present | Dhaka, Bangladesh | Joined as UI/UX Designer",
+        S["meta"],
+    ))
+    story.append(Paragraph(
+        "Previous Fashol products listed below are no longer live.",
+        S["note"],
+    ))
     for text in [
-        "Played a key role in helping Fashol raise US$1.1 million from international investors, working closely with the founders on product design and development.",
-        "Designed the in-house ERP for supply chain operations, covering product management, order tracking, delivery details, and support workflows.",
-        "Coordinated with external ERP teams at Pandamart, Chaldal, Daily Shopping, and other major grocery retailers on supply chain requirements.",
-        "Designed the UI/UX for an app used by people with limited digital experience, contributing to BDT 1.5 crore in sales within three months.",
-        "Designed and helped deliver Jogaan and Banijjo, reaching 35,000+ phone-verified installs. The products supported wholesale price discovery and produce receiving and sales records.",
-        "Contributed to Fashol Shelf's work supporting women, and to Jogaan's workflows that helped women send produce to market with less hassle.",
-        "Helped take Hyperfarm from an early product idea to release on Google Play and the Apple App Store.",
-        "Worked directly with farmers, traders, shop owners, and B2B customers, using field feedback to improve product workflows.",
+        "Contributed to product design and development supporting a US$1.1M international funding raise.",
+        "Designed the in-house ERP (catalogs, orders, deliveries, support) and coordinated with ERP teams at Pandamart, Chaldal, and Daily Shopping.",
+        "Designed and helped deliver Jogaan + Banijjo (35,000+ phone-verified installs), Hyperfarm (Android and iOS), and contributed to Fashol Shelf.",
     ]:
         story.append(bullet(text))
-    story += [Spacer(1, 10), Paragraph("Freelance Mobile App Developer", S["job"]),
-              Paragraph("Before July 2023", S["meta"]), Spacer(1, 5),
-              bullet("Built mobile apps for freelance clients, turning their requirements into usable interfaces and working features.")]
-    story += [PageBreak(), section("Selected Product Work")]
-    projects = [
-        (link(PORTFOLIO_URL + "#fashol-erp", "Fashol ERP") + " | Internal supply chain system", "Designed product catalogs, order lists, order details, delivery history, and support agent workflows. Coordinated with retail partners' ERP teams alongside the internal design work."),
-        (link(PORTFOLIO_URL + "#jogaan", "Jogaan + Banijjo") + " | Farmer and wholesale market tools", "Designed and helped deliver tools for farmers, traders, and wholesale markets, including women sending produce through Jogaan. The connected workflow covered price discovery, receiving, weighing, sales, receipt printing, and updates by app and SMS. Price coverage spanned 13 markets and up to 40 SKUs daily. Jogaan is currently unavailable while management reviews its future."),
-        (link(PORTFOLIO_URL + "#women-and-market-access", "Fashol Shelf") + " | Supporting women", "Contributed to Fashol Shelf, an initiative that supported women. This work strengthened my interest in women's empowerment through practical products and services."),
-        ("Hyperfarm | Android and iOS", "Helped take the product from idea and interface design to release on both major app stores."),
-        (link("https://aipointbd.com/", "AI Point BD") + " | Marketing tools for small businesses", "Worked on a Bengali-first workspace for creating post images and captions, editing images, scheduling content, and publishing to Facebook."),
-        (link("https://mmpro.my/", "MMPro") + " | Personal finance app", "Worked on account, expense, budget, loan, and investment tracking, with offline access and sync between Android and web."),
+
+    story.append(Spacer(1, 6.5))
+    story.append(Paragraph(
+        f'Freelance Mobile App Developer{sep()}<font name="Helvetica" color="#374151">Independent</font>',
+        S["item_title"],
+    ))
+    story.append(Paragraph("Before July 2023", S["meta"]))
+    story.append(Spacer(1, 1))
+    story.append(bullet(
+        "Built mobile apps for clients, turning requirements into usable interfaces and working features."
+    ))
+
+    story.append(section_heading("Skills", top_space=11.5))
+    story.append(skills_table())
+
+    story.append(section_heading("Education &amp; Training", top_space=12))
+    edu_entries = [
+        "<b>Diploma in Computer Science</b> - National Institute of Engineering and Technology",
+        "<b>Undergraduate studies (not completed)</b> - Northern University Bangladesh<br/>"
+        '<font size="8.1" color="#6B7280">(left for practical work experience; plan to resume)</font>',
+        "<b>Mobile App Development &amp; UI/UX Design (2020)</b> - Creative IT Institute",
     ]
-    for title, description in projects:
-        story.append(KeepTogether([Paragraph(title, S["job"]), Spacer(1, 4), Paragraph(description, S["body"]), Spacer(1, 10)]))
-    story += [section("Next Initiative"), KeepTogether([
-        Paragraph(link(PORTFOLIO_URL + "#digital-guardian", "Digital Guardian") + " | Concept and planning", S["job"]), Spacer(1, 4),
-        Paragraph("Planning a personal safety app, starting with women travelling alone. "
-                  "The proposed first version would alert trusted contacts, share location, and protect "
-                  "uploaded incident records for 30 days. Next steps are user research, a small Android "
-                  "prototype, and specialist review of privacy and misuse risks. Interested in "
-                  "collaborating with developers and safety organisations.", S["body"]), Spacer(1, 8),
-    ])]
-    story += [section("Skills")]
-    for label, detail in [
-        ("Product & UX", "User research, user flows, wireframing, prototyping, usability testing, design systems, ERP interface design"),
-        ("Development", "React, TypeScript, JavaScript, HTML, CSS, Flutter, Android, REST APIs, Git"),
-        ("Tools", "Figma, Firebase, GitHub, VS Code, Adobe Creative Suite; AI tools for research and rapid prototyping"),
-    ]:
-        story.append(Paragraph(f"<b>{label}:</b> {detail}", S["body"]))
-        story.append(Spacer(1, 5))
-    story += [Spacer(1, 6), section("Education & Training"),
-              Paragraph("<b>Diploma in Computer Science</b><br/>National Institute of Engineering and Technology", S["body"]), Spacer(1, 7),
-              Paragraph("<b>Undergraduate studies - not completed</b><br/>Northern University Bangladesh", S["body"]),
-              Paragraph("Left university to gain practical work experience. Plan to resume my studies.", S["body"]), Spacer(1, 7),
-              Paragraph("<b>Mobile App Development</b> | Creative IT Institute", S["body"]), Spacer(1, 4),
-              Paragraph("<b>UI/UX Design</b> | Creative IT Institute | 2020", S["body"])]
+    for i, entry in enumerate(edu_entries):
+        p = Paragraph(entry, S["edu_item"] if i < len(edu_entries) - 1 else S["item_desc"])
+        story.append(p)
+
+    story.append(section_heading("References", top_space=12))
+    story.append(references_row())
+
     return story
 
 
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(
-        str(OUTPUT), pagesize=A4,
-        rightMargin=20 * mm, leftMargin=20 * mm,
-        topMargin=16 * mm, bottomMargin=19 * mm,
-        title="Md. Adilur Rashid - Curriculum Vitae",
+    PUBLIC_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    doc = BaseDocTemplate(
+        str(OUTPUT),
+        pagesize=A4,
+        rightMargin=MARGIN_X,
+        leftMargin=MARGIN_X,
+        topMargin=MARGIN_TOP,
+        bottomMargin=MARGIN_BOTTOM,
+        title="Md. Adilur Rashid - CV",
         author="Md. Adilur Rashid",
-        subject="User Experience Engineer and Product Builder",
+        subject="UX Engineer and Product Builder",
     )
-    doc.build(build_story(), onFirstPage=on_page, onLaterPages=on_page)
-    from shutil import copyfile
-    copyfile(OUTPUT, ROOT / "public" / OUTPUT.name)
-    print(OUTPUT)
+    frame = Frame(
+        MARGIN_X,
+        MARGIN_BOTTOM,
+        CONTENT_WIDTH,
+        PAGE_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM,
+        leftPadding=0,
+        rightPadding=0,
+        topPadding=0,
+        bottomPadding=0,
+        id="main",
+    )
+    doc.addPageTemplates([PageTemplate(id="cv", frames=[frame], onPageEnd=on_page)])
+    doc.build(build_story())
+    copyfile(OUTPUT, PUBLIC_OUTPUT)
+    print(f"Generated: {OUTPUT}")
+    print(f"Copied to: {PUBLIC_OUTPUT}")
 
 
 if __name__ == "__main__":

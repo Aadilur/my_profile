@@ -1,40 +1,55 @@
 # Md. Adilur Rashid
 
-**User Experience Engineer & Product Builder** · 3+ years at Fashol
+**UX Engineer & Product Builder** · Dhaka, Bangladesh
 
-I design supply chain systems and mobile apps, working directly with the people who use them.
+UX engineer and product builder with 3+ years of product, ERP, and mobile app experience. Currently maintaining three live hobby projects while previous Fashol products are no longer live.
 
-Explore the screens and stories behind this CV at [adils-portfolio.web.app](https://adils-portfolio.web.app/).
+- Email: [adolrashid73@gmail.com](mailto:adolrashid73@gmail.com)
+- WhatsApp: [+880 1874 427853](https://wa.me/8801874427853)
+- LinkedIn: [linkedin.com/in/md-adilur-rashid-418a96171](https://www.linkedin.com/in/md-adilur-rashid-418a96171/)
+- GitHub: [github.com/Aadilur](https://github.com/Aadilur)
 
-- Played a key role in helping Fashol raise **US$1.1 million from international investors**, working closely with the founders on product design and development.
-- Designed **Fashol’s in-house ERP** for product management, orders, delivery details, and support workflows.
-- Coordinated with external ERP teams at **Pandamart, Chaldal, Daily Shopping**, and other major grocery retailers in Bangladesh.
-- Designed and helped deliver **Jogaan + Banijjo**, reaching 35,000+ phone-verified installs.
-- Helped release **Hyperfarm** on Android and iOS.
+## Live Projects (Hobby)
 
-## Women, work, and access
+- **MMPro** ([mmpro.my](https://mmpro.my)): Personal finance app (Android and web) for tracking expenses, budgets, loans, and investments with offline support and real-time sync.
+- **Deshi Ghotok** ([deshighotok.com](https://deshighotok.com)): Bilingual matrimony platform (Bangla and English, web and Android) for Bangladeshis at home and abroad, with privacy controls and verification.
+- **Mini Workers** ([miniworkers.org](https://miniworkers.org)): Map-based local platform in Bangladesh connecting people with nearby skilled workers and job opportunities.
 
-Women’s empowerment is something I care about personally. I contributed to **Fashol Shelf**, an initiative that supported women, and to **Jogaan**, which helped women as well as men send produce to market with less hassle. My design and product work helped sellers follow what happened to their produce, from receiving to sale.
+## Experience
 
-I want to keep working on products that give women more independence and make it easier to earn, participate in the market, and ask for help. This interest also shapes my next initiative.
+### User Experience Engineer | Fashol Dotcom Limited
+July 2023 - Present · Dhaka, Bangladesh
 
-Other work: [AI Point BD](https://aipointbd.com/) and [MMPro](https://mmpro.my/).
+Joined as UI/UX Designer. Previous Fashol products listed below are no longer live.
 
-## Education & Training
+- Contributed to product design and development supporting a US$1.1M international funding raise.
+- Designed the in-house ERP (catalogs, orders, deliveries, support) and coordinated with ERP teams at Pandamart, Chaldal, and Daily Shopping.
+- Designed and helped deliver Jogaan + Banijjo (35,000+ phone-verified installs), Hyperfarm (Android and iOS), and contributed to Fashol Shelf.
 
-- **Diploma in Computer Science** — National Institute of Engineering and Technology.
-- **Undergraduate studies, not completed** — Northern University Bangladesh. I left university to gain practical work experience and plan to resume my studies.
-- **Mobile App Development** — Creative IT Institute.
-- **UI/UX Design** — Creative IT Institute, 2020.
+### Freelance Mobile App Developer | Independent
+Before July 2023
 
-## My next move: Digital Guardian
+Built mobile apps for clients, turning requirements into usable interfaces and working features.
 
-I want help to be one tap away. My next idea is a personal safety app, starting with women travelling alone: alert trusted contacts, share location, and protect uploaded photos and recordings for a proposed 30 days. I want to build it carefully, with the people it is meant to help, then explore support for children and anyone else who needs it.
+## Skills
 
-**Concept and planning — not launched.** The first step is research and a small Android pilot. Nearby responders, identity checks, and emergency-service links need the right partners and safeguards.
+- **Design:** UI/UX, User Research, Prototyping, Design Systems, ERP Workflows
+- **Engineering:** React, TypeScript, Flutter, Android, Node.js, REST APIs
+- **Tools:** Figma, Firebase, Git, GitHub
+- **AI & Automation:** AI Automation, Agent Skills, Remotion, AI API Integration, Prompt Engineering
 
-I want to make asking for help easier and important records harder to erase. If you want to help build or test this idea, [let's talk on WhatsApp](https://wa.me/8801874427853).
+## Education
 
-[Read the proposed build plan](public/digital-guardian-plan.md).
+- **Diploma in Computer Science** - National Institute of Engineering and Technology
+- **Undergraduate studies (not completed)** - Northern University Bangladesh · Left for practical work experience; plan to resume
+- **Mobile App Development & UI/UX Design (2020)** - Creative IT Institute
 
-Contact: [adolrashid73@gmail.com](mailto:adolrashid73@gmail.com) · [LinkedIn](https://www.linkedin.com/in/md-adilur-rashid-418a96171/) · [GitHub](https://github.com/Aadilur)
+## References
+
+- **Sakib Hossain** - Founder & CEO, Fashol ([sakib@fashol.com](mailto:sakib@fashol.com), [LinkedIn](https://www.linkedin.com/in/sakibhossainn/))
+- **Abdullah Arafin** - Assistant Manager, Product & Finance, Fashol ([LinkedIn](https://www.linkedin.com/in/abdullah-arafin-06360b185/))
+- **Nafiz Al Sayem** - Assistant Manager, People & Culture (HR), Fashol ([LinkedIn](https://www.linkedin.com/in/nafizalsayem/))
+
+---
+
+Dhamrai, Dhaka, Bangladesh · +880 1874 427853 · adolrashid73@gmail.com
