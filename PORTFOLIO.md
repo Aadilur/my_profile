@@ -2,7 +2,7 @@
 
 **UX Engineer & Product Builder** · Dhaka, Bangladesh
 
-UX engineer and product builder with 3+ years of product, ERP, and mobile app experience. Currently maintaining three live hobby projects while previous Fashol products are no longer live.
+UX engineer and product builder with 3+ years of product, ERP, and mobile app experience. Currently maintaining three live hobby projects.
 
 - Email: [adolrashid73@gmail.com](mailto:adolrashid73@gmail.com)
 - WhatsApp: [+880 1874 427853](https://wa.me/8801874427853)
@@ -20,7 +20,7 @@ UX engineer and product builder with 3+ years of product, ERP, and mobile app ex
 ### User Experience Engineer | Fashol Dotcom Limited
 July 2023 - Present · Dhaka, Bangladesh
 
-Joined as UI/UX Designer. Previous Fashol products listed below are no longer live.
+Joined as UI/UX Designer.
 
 - Contributed to product design and development supporting a US$1.1M international funding raise.
 - Designed the in-house ERP (catalogs, orders, deliveries, support) and coordinated with ERP teams at Pandamart, Chaldal, and Daily Shopping.
@@ -41,7 +41,7 @@ Built mobile apps for clients, turning requirements into usable interfaces and w
 ## Education
 
 - **Diploma in Computer Science** - National Institute of Engineering and Technology
-- **Undergraduate studies (not completed)** - Northern University Bangladesh · Left for practical work experience; plan to resume
+- **Undergraduate studies (attended)** - Northern University Bangladesh
 - **Mobile App Development & UI/UX Design (2020)** - Creative IT Institute
 
 ## References

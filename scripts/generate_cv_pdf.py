@@ -394,14 +394,14 @@ def on_page(canvas, doc):
 def build_story():
     story = [header()]
 
-    story.append(section_heading("Summary", top_space=11.5))
+    story.append(section_heading("Summary", top_space=13))
     story.append(Paragraph(
         "UX engineer and product builder with 3+ years of product, ERP, and mobile app experience. "
-        "Currently maintaining three live hobby projects while previous Fashol products are no longer live.",
+        "Currently maintaining three live hobby projects.",
         S["body"],
     ))
 
-    story.append(section_heading("Live Projects (Hobby)", top_space=12))
+    story.append(section_heading("Live Projects (Hobby)", top_space=15))
     story.append(project_item(
         "MMPro",
         "https://mmpro.my",
@@ -424,7 +424,7 @@ def build_story():
         bottom_space=0,
     ))
 
-    story.append(section_heading("Experience", top_space=12))
+    story.append(section_heading("Experience", top_space=15))
     story.append(Paragraph(
         f'User Experience Engineer{sep()}<font name="Helvetica" color="#374151">Fashol Dotcom Limited</font>',
         S["item_title"],
@@ -433,10 +433,7 @@ def build_story():
         "July 2023 - Present | Dhaka, Bangladesh | Joined as UI/UX Designer",
         S["meta"],
     ))
-    story.append(Paragraph(
-        "Previous Fashol products listed below are no longer live.",
-        S["note"],
-    ))
+    story.append(Spacer(1, 2.5))
     for text in [
         "Contributed to product design and development supporting a US$1.1M international funding raise.",
         "Designed the in-house ERP (catalogs, orders, deliveries, support) and coordinated with ERP teams at Pandamart, Chaldal, and Daily Shopping.",
@@ -455,21 +452,20 @@ def build_story():
         "Built mobile apps for clients, turning requirements into usable interfaces and working features."
     ))
 
-    story.append(section_heading("Skills", top_space=11.5))
+    story.append(section_heading("Skills", top_space=14))
     story.append(skills_table())
 
-    story.append(section_heading("Education &amp; Training", top_space=12))
+    story.append(section_heading("Education &amp; Training", top_space=15))
     edu_entries = [
         "<b>Diploma in Computer Science</b> - National Institute of Engineering and Technology",
-        "<b>Undergraduate studies (not completed)</b> - Northern University Bangladesh<br/>"
-        '<font size="8.1" color="#6B7280">(left for practical work experience; plan to resume)</font>',
+        "<b>Undergraduate studies (attended)</b> - Northern University Bangladesh",
         "<b>Mobile App Development &amp; UI/UX Design (2020)</b> - Creative IT Institute",
     ]
     for i, entry in enumerate(edu_entries):
         p = Paragraph(entry, S["edu_item"] if i < len(edu_entries) - 1 else S["item_desc"])
         story.append(p)
 
-    story.append(section_heading("References", top_space=12))
+    story.append(section_heading("References", top_space=15))
     story.append(references_row())
 
     return story

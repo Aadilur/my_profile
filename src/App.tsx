@@ -87,9 +87,8 @@ const education = [
     detail: "National Institute of Engineering and Technology",
   },
   {
-    title: "Undergraduate studies (not completed)",
-    detail:
-      "Northern University Bangladesh · Left for practical work experience; plan to resume",
+    title: "Undergraduate studies (attended)",
+    detail: "Northern University Bangladesh",
   },
   {
     title: "Mobile App Development & UI/UX Design (2020)",
@@ -163,7 +162,7 @@ export default function App() {
           <p className="mt-4 text-[15px] leading-[1.65] text-[#374151] max-w-[54ch]">
             UX engineer and product builder with 3+ years of product, ERP, and
             mobile app experience. Currently maintaining three live hobby
-            projects while previous Fashol products are no longer live.
+            projects.
           </p>
 
           <nav
@@ -258,8 +257,7 @@ export default function App() {
                 </p>
               </div>
               <p className="mt-1.5 text-xs leading-[1.55] text-[#6B7280]">
-                Joined as UI/UX Designer. Previous Fashol products listed below
-                are no longer live.
+                Joined as UI/UX Designer.
               </p>
               <ul className="mt-3 space-y-1.5 list-disc pl-5 text-sm leading-[1.6] text-[#374151] marker:text-[#9CA3AF]">
                 {fasholBullets.map((item) => (
